@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 s3
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>安心照护 · 三篇故事 · 本机中文朗读</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203d32;font:1.2rem/1.65 "Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:38rem;margin:auto;padding:1rem}h1{font-size:2rem;margin:.5rem 0}h2{font-size:1.5rem;margin:1rem 0 .4rem}p{margin:.4rem 0}button{font:inherit;padding:.4rem .65rem;min-height:48px;margin:.2rem .15rem .2rem 0;border:1px solid #51685b;border-radius:.4rem;background:white;color:inherit}button[aria-pressed=true],#read{background:#305c45;color:white}button:disabled{opacity:.58}button:focus-visible{outline:3px solid #ad5709}article{border-top:2px solid #768879;margin-top:.8rem}article p{line-height:1.8;font-size:1.45rem}#tools{margin-top:1rem}
+</style></head><body><main>
+<h1>三篇故事 · 本机中文朗读</h1>
+<p id="save-copy" hidden><a href="downloads/local-reader-three.bin" download="三篇本机朗读.html">保存三篇，断网也能读</a></p>
+<p>这三篇故事的文字由人工智能生成。选好故事后，可以阅读，也可以用本机中文合成声音朗读。</p>
+<div aria-label="选故事"><button type="button" data-story="garden" aria-pressed="true">小花园</button><button type="button" data-story="rain" aria-pressed="false">屋檐下的雨</button><button type="button" data-story="bag" aria-pressed="false">布袋上的月亮</button></div>
+<p><a id="recording" href="https://xewn.github.io/care-family-stories/#garden">联网听这篇的原录音</a></p>
+<div id="tools"><button id="read" disabled>朗读</button><button id="stop" disabled>停止</button><button id="size" aria-pressed="false">大一号字</button></div>
+<p id="status" role="status">正在查看本机中文声音。</p>
+<article id="garden"><h2>小花园</h2><p>清晨，小花园的门开了。桂花树下，一只麻雀跳到石凳上，歪着头看叶尖上的露珠。风轻轻一吹，露珠落进草里，麻雀也跟着跳了过去。</p></article>
+<article id="rain"><h2>屋檐下的雨</h2><p>雨落在屋檐上，滴答，滴答。窗台边的一盆薄荷舒展开叶子，一只小猫在竹椅上团成一圈。过了一会儿，云缝里透出阳光，雨珠在叶尖上闪了一下。</p></article>
+<article id="bag"><h2>布袋上的月亮</h2><p>早市散了，阿婆提着蓝布袋往家走。一颗蚕豆从袋底漏出来，骨碌碌滚到鞋尖。她弯腰捡起来，把剩下的豆子揣进衣兜。</p><p>到家，她翻出一块黄布，剪成弯弯的月牙，把破洞补好。第二天，卖豆子的人把豆子轻轻倒进袋里，笑着说：“今天这袋子里，还装着个月亮呢。”</p></article>
+<aside aria-labelledby="public-help"><h2 id="public-help">查养老机构，问养老办事</h2>
+<p><a href="https://yanglao.mca.gov.cn/" rel="noreferrer">全国养老服务信息平台（yanglao.mca.gov.cn）</a><br>联网后打开“养老地图”，选择省市查询附近机构。断网时仍可阅读已保存的故事。</p>
+<p><a href="tel:12345" rel="noreferrer">在成都拨打 12345</a><br>可咨询养老补贴向哪里申请、社区养老服务由哪个部门办理。用电话接通当地非紧急政务服务热线。</p></aside>
+</main><script>
+const synth = window.speechSynthesis;
+if (["https:", "http:"].includes(location.protocol)) {
+  const saveCopy = document.querySelector("#save-copy");
+  saveCopy.hidden = false;
+}
+const read = document.querySelector("#read");
+const stop = document.querySelector("#stop");
+const size = document.querySelector("#size");
+const statusLine = document.querySelector("#status");
+let article = document.querySelector("#garden");
+let active;
+document.querySelector("#rain").hidden = true;
+document.querySelector("#bag").hidden = true;
+function localVoice() {
+  return synth?.getVoices().find(voice => voice.localService === true && /^(zh|cmn)([-_]|$)/i.test(voice.lang));
+}
+function refresh() {
+  read.disabled = !localVoice();
+  if (!active) statusLine.textContent = read.disabled ? "未找到本机中文声音，可以阅读下方全文。" : "点「朗读」开始听。";
+}
+function finish(message) {
+  active = null;
+  synth?.cancel();
+  stop.disabled = true;
+  statusLine.textContent = message;
+}
+for (const button of document.querySelectorAll("[data-story]")) {
+  button.onclick = () => {
+    finish("");
+    article.hidden = true;
+    article = document.getElementById(button.dataset.story);
+    article.hidden = false;
+    document.querySelector("#recording").hash = article.id;
+    for (const choice of document.querySelectorAll("[data-story]")) choice.setAttribute("aria-pressed",choice === button);
+    refresh();
+  };
+}
+function openLinkedStory() {
+  const id = location.hash.slice(1);
+  if (id === "garden" || id === "rain" || id === "bag") {
+    document.querySelector(`[data-story="${id}"]`).click();
+    document.querySelector("h1").scrollIntoView();
+  }
+}
+openLinkedStory();
+window.addEventListener("hashchange", openLinkedStory);
+read.onclick = () => {
+  const voice = localVoice();
+  if (!voice) { refresh(); return; }
+  finish("");
+  const speech = new SpeechSynthesisUtterance("这篇故事的文字由人工智能生成，声音由本机合成。" + article.innerText);
+  speech.voice = voice;
+  speech.lang = voice.lang;
+  speech.rate = .85;
+  active = speech;
+  stop.disabled = false;
+  statusLine.textContent = "正在准备朗读。";
+  speech.onstart = () => { if (active === speech) statusLine.textContent = "正在朗读。"; };
+  speech.onend = () => { if (active === speech) finish("已读完。"); };
+  speech.onerror = () => { if (active === speech) finish("本机未能朗读，可以阅读全文。"); };
+  try { synth.speak(speech); } catch { finish("本机未能朗读，可以阅读全文。"); }
+};
+stop.onclick = () => finish("已停止。");
+size.onclick = () => {
+  const larger = size.getAttribute("aria-pressed") !== "true";
+  size.setAttribute("aria-pressed",larger);
+  size.textContent = larger ? "还原字号" : "大一号字";
+  for (const text of document.querySelectorAll("article p")) text.style.fontSize = larger ? "1.85rem" : "";
+};
+window.addEventListener("pagehide", () => finish("已停止。"));
+synth?.addEventListener("voiceschanged",refresh);
+refresh();
+</script></body></html>
