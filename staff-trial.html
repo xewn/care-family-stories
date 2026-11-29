@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-rcTu+DlszGIiXtNrEJhGxIvqZqsW8P+INwDJht+eiCU='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-2LvrdCwtMAs5DMVqj3DttXZ47mQQnd5nGeYdXbWFWto='; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>员工演示 · 五分钟试用与半小时交班演练</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203d32;font:1.2rem/1.65 "Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:37rem;margin:auto;padding:1.25rem}h1{font-size:2rem;line-height:1.25}h2{font-size:1.3rem;margin-bottom:0}p{margin:.45rem 0 1rem}section{border-top:1px solid #768879;padding:.4rem 0}a{color:#21513a;text-underline-offset:.15em}a:focus-visible{outline:3px solid #a74e00;outline-offset:3px}
@@ -24,13 +24,15 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
 }
 </style>
 <style media="screen">
-#prepare{font:inherit;color:#203d32;padding:.25rem .75rem;min-height:44px;cursor:pointer}
+#prepare,#make-rehearsal{font:inherit;color:#203d32;padding:.25rem .75rem;min-height:44px;cursor:pointer}
+#rehearsal-time{max-width:100%;min-height:44px}
 #prepare:focus-visible{outline:3px solid #a74e00;outline-offset:3px}
 </style></head><body><main>
 <a href="./">返回家庭故事首页</a>
 <h1>员工演示</h1>
 <p>五分钟就能试一次。拿一部手机或一台能出声的电脑，把音量调低。两名同事可以轮流操作，一个人也可以试。演练结束后填写<a href="#receipt">站方自留回执</a>。全程免费，无需登录或填写资料。</p>
 <p><a href="#self-demo">自己带一场半小时员工演练，练到下一班能接手</a></p>
+<p><a href="#rehearsal-calendar">和同事定个时间，把半小时试听记进日历</a></p>
 <p><a href="#schedule">想请项目人员一起做半小时员工演示？</a></p>
 <section id="offline"><h2>带到没网的地方用</h2>
 <p>两篇故事、纸卡、助餐录音和回执都在一个文件里。出发前保存，再从系统“下载”里用浏览器打开“五分钟员工演示.html”。</p>
@@ -117,6 +119,13 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
 <p>回执由站方保管，填写和打印均不会发送给运营方。运营方仅登记实际收到的反馈。</p>
 <p>已在试点网内、准备申请下一次试用的工作人员，请从站点工具下载页进入“站点试点意向”。</p>
 </section>
+<section id="rehearsal-calendar"><h2>给本站员工留半小时试听</h2>
+<p>先和同事商量好时间，再按设备当地时间选择开始时刻。日程由本机生成，只供站内自行安排。项目方不会收到通知。</p>
+<div id="rehearsal-tools" hidden>
+<p><label for="rehearsal-time">试听开始时间</label><br><input id="rehearsal-time" type="datetime-local" required></p>
+<button type="button" id="make-rehearsal">下载半小时试听日程</button>
+<p id="rehearsal-status" role="status"></p></div>
+<p>在系统“下载”中打开日程文件，核对时间后选自己的日历保存。也可以在纸上记下约好的时间。到时带一部手机，打开<a href="#self-demo">半小时演练步骤</a>。改期或取消时请直接告诉同事，并更新自己的日历。</p></section>
 <section id="schedule"><h2>商量半小时员工演示</h2>
 <p><a href="https://github.com/xewn/care-family-stories/issues/new?template=community.yml" rel="noreferrer">打开 GitHub 公开登记表</a>，登录后在“我想公开提出的事项”中选择“希望在本议题商量半小时员工演示”。提交后回到同一议题查看回复。</p>
 <p>昵称、表单和后续回复均公开。只讨论可公开的候选时段（北京时间）、设备类型和负责岗位。请勿写站名、地址、联系方式或老人资料。双方明确同意安排后才算已约。已接入试点网的机构也可从站点工具下载页进入“站点试点意向”私下商量。</p></section>
@@ -128,6 +137,38 @@ const prepare = document.querySelector("#prepare");
 const save = document.querySelector("#save");
 const preview = document.querySelector("#preview");
 const status = document.querySelector("#download-status");
+const rehearsalTime = document.querySelector("#rehearsal-time");
+const calendarStatus = document.querySelector("#rehearsal-status");
+document.querySelector("#rehearsal-tools").hidden = false;
+document.querySelector("#make-rehearsal").addEventListener("click", () => {
+  const value = rehearsalTime.value;
+  const start = new Date(value);
+  const pad = number => String(number).padStart(2, "0");
+  const local = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  if (!rehearsalTime.validity.valid || value.length !== 16 || local(start) !== value || start <= new Date()) {
+    calendarStatus.textContent = "请选择当地时间中尚未开始的日期和时刻。";
+    rehearsalTime.focus();
+    return;
+  }
+  const end = new Date(start.getTime() + 30 * 60000);
+  const stamp = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const event = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Care Family Stories//Staff Demo//ZH",
+    "BEGIN:VEVENT", `UID:staff-demo-${stamp(start)}@xewn.github.io`,
+    `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`,
+    "SUMMARY:本站员工半小时试听", "CLASS:PRIVATE",
+    "DESCRIPTION:带一部手机。轮流播放、停止，",
+    " 写交班条，请接班人照条复做。",
+    "URL:https://xewn.github.io/care-family-stories/staff-trial.html#self-demo",
+    "END:VEVENT", "END:VCALENDAR", ""
+  ];
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([event.join("\r\n")], {type: "text/calendar;charset=utf-8"}));
+  link.download = `本站员工试听-${value.replace("T", "-").replace(":", "")}.ics`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  calendarStatus.textContent = `日程已生成。${start.toLocaleString()} 开始，${end.toLocaleString()} 结束。请从下载目录打开并确认保存。`;
+});
 if (window.crypto && crypto.subtle && /^https?:$/.test(location.protocol)) {
   prepare.hidden = false;
   prepare.addEventListener("click", async () => {
