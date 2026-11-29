@@ -18,7 +18,7 @@ Windows 家庭版 v1.1.3 可边听边看两篇故事。完整解压后打开「�
 
 旧版下载：Windows 电脑也可以用普通话选篇。下载后完整解压，保留 `audio` 文件夹，再双击「安心陪伴.exe」。若设备限制运行未签名程序，可直接使用上面的浏览器试听入口。[下载 Windows 离线语音包](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.0.0/family-speaker-windows.zip)。下载慢时，可用 [Windows 备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows.zip)。
 
-社区工作人员用一台手机就能做一次[五分钟员工演示](https://xewn.github.io/care-family-stories/staff-trial.html)。免账号，可在页上勾选哪些操作需要提示，打印一张 A4 或保存为 PDF，留给站点下次使用。现场网络不稳，可提前从员工页点“准备离线文件”，再点“保存离线演示”。从系统“下载”里用浏览器打开，就能完成故事、纸卡和助餐练习。[领取离线演示](https://xewn.github.io/care-family-stories/staff-trial.html#offline)
+社区工作人员用一台手机可以做[五分钟试听或半小时交班演练](https://xewn.github.io/care-family-stories/staff-trial.html)。两位同事可轮流当班，让接班人只看纸条或手机上的交班记录，自己找到故事、播放并停止。免账号，可在页上勾选哪些操作需要提示，打印一张 A4 或保存为 PDF，留给站点下次使用。现场网络不稳，可提前从员工页点“准备离线文件”，再点“保存离线演示”。从系统“下载”里用浏览器打开，就能完成故事、纸卡和助餐练习。[领取离线演示](https://xewn.github.io/care-family-stories/staff-trial.html#offline)
 
 想和项目人员商量半小时员工演示，可从员工页了解安排，再用自己的 GitHub 账号选择“希望在本议题商量半小时员工演示”。昵称、事项和后续回复都公开。可以讨论候选时段、设备类型和负责岗位，请勿填写站名、具体地址、联系方式或个人资料。已接入试点网的机构也可在站点工具页私下提出意向。[商量半小时员工演示](https://xewn.github.io/care-family-stories/staff-trial.html#schedule)
 

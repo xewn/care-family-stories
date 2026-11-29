@@ -38,10 +38,13 @@ button[data-play]{background:#305c45;color:white}button:focus-visible,a:focus-vi
 audio{display:block;width:100%}[hidden]{display:none!important}.controls{position:sticky;top:0;background:#f8f6ef;border-bottom:1px solid #768879;padding:.4rem 0}
 .controls p{margin:0 0 .25rem}a{color:#244e3c}p{margin:.5rem 0}
 #after-story{display:flex;flex-wrap:wrap;gap:.5rem}#after-story button{flex:1 1 9rem}
+main a{overflow-wrap:anywhere}.story-jump{display:inline-block;min-height:48px}
+#garden{scroll-margin-top:min(45vh,8rem)}
 </style>
 </head>
 <body><main>
 <h1>随身听故事</h1>
+<p><a class="story-jump" href="#garden">去选故事</a></p>
 <p>两篇故事和普通话录音都在这个文件里。文字和声音均由人工智能生成。</p>
 <p id="save" hidden><a download="随身听故事.html">保存到手机，断网也能听</a></p>
 <details><summary>保存后，下次从哪里打开？</summary>
@@ -86,7 +89,7 @@ audio{display:block;width:100%}[hidden]{display:none!important}.controls{positio
 </details>
 </section>
 <details><summary>社区工作人员试用与反馈</summary>
-<p><a href="https://xewn.github.io/care-family-stories/staff-trial.html">用五分钟做一次免费员工演示</a>。一部手机或一台电脑即可开始。</p>
+<p><a href="https://xewn.github.io/care-family-stories/staff-trial.html">员工自助演练：五分钟试听或半小时交班</a>。一部手机或一台电脑即可开始。</p>
 <p><a href="https://github.com/xewn/care-family-stories/issues/new?template=community.yml" rel="noreferrer">自愿公开登记试用意愿或报告播放、纸卡问题</a>。需登录 GitHub，昵称和提交内容公开。只选事项，请勿填写个人信息。</p>
 </details>
 <aside aria-labelledby="public-help"><h2 id="public-help">查养老机构，问养老办事</h2>
