@@ -212,7 +212,10 @@ for (const section of document.querySelectorAll("section")) {
   player.hidden = true;
   play.hidden = false;
   play.addEventListener("click", async () => {
-    if (active === player && !player.paused) return;
+    if (active === player && !player.paused) {
+      player.pause();
+      return;
+    }
     if (active !== player) {
       lastStory = offered === play;
       stopStory();
@@ -231,7 +234,7 @@ for (const section of document.querySelectorAll("section")) {
   player.addEventListener("playing", () => {
     if (active !== player || player.paused) return;
     showMediaTitle(title);
-    play.textContent = "播放《" + title + "》";
+    play.textContent = "暂停《" + title + "》";
     statusText.textContent = "正在播放《" + title + "》。";
   });
   player.addEventListener("pause", () => {

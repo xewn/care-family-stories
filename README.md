@@ -5,7 +5,7 @@
 - 成都青羊的家庭可以听地址和咨询电话，点号码打开拨号界面，也可以打印一张纸带走。[助餐查询纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html) · [保存一页 A4 打印版（PDF）](https://xewn.github.io/care-family-stories/chengdu-meals.pdf)
 - [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
 - [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
-- 想断网听，打开录音版，点「保存到手机，断网也能听」。录音和故事会一起保存。[打开录音版](https://xewn.github.io/care-family-stories/family-stories.html) · [备用下载](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)
+- 想断网听，在家庭首页点「保存到手机，断网也能听」。录音、故事和大按钮会一起保存。听到一半，可以点篇名暂停，再点一次从原处继续。点「停止播放」会回到开头。[打开家庭首页](https://xewn.github.io/care-family-stories/) · [下载首发录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)
 - 想看大字，打开阅读版，点「保存故事，断网也能读」。可调字号，设备有中文声音时还可朗读。[打开大字阅读版](https://xewn.github.io/care-family-stories/reader.html) · [备用下载](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)
 
 [保存后，下次从哪里打开？](https://xewn.github.io/care-family-stories/offline-help.html)
@@ -20,4 +20,6 @@ Windows 家庭版 v1.1.3 可边听边看两篇故事。完整解压后打开「�
 
 社区工作人员用一台手机就能做一次[五分钟员工演示](https://xewn.github.io/care-family-stories/staff-trial.html)。免账号，可在页上勾选哪些操作需要提示，打印一张 A4 或保存为 PDF，留给站点下次使用。现场网络不稳，可提前从员工页点“准备离线文件”，再点“保存离线演示”。从系统“下载”里用浏览器打开，就能完成故事、纸卡和助餐练习。[领取离线演示](https://xewn.github.io/care-family-stories/staff-trial.html#offline)
 
-需要向项目反馈时，可[自愿登记员工试用或反馈纸卡、播放问题](https://github.com/xewn/care-family-stories/issues/new?template=community.yml)。请用自己的 GitHub 账号，只选择事项并保留预填标题。昵称和提交内容将公开，请勿填写姓名、机构名称、联系方式、住址或健康资料，也请勿上传图片。
+想和项目人员商量半小时员工演示，可从员工页了解安排，再用自己的 GitHub 账号选择“希望在本议题商量半小时员工演示”。昵称、事项和后续回复都公开。可以讨论候选时段、设备类型和负责岗位，请勿填写站名、具体地址、联系方式或个人资料。已接入试点网的机构也可在站点工具页私下提出意向。[商量半小时员工演示](https://xewn.github.io/care-family-stories/staff-trial.html#schedule)
+
+已自行练习的员工可选择回报完成演示，或反馈纸卡、播放问题。只需选择事项并保留预填标题。[打开公开反馈表](https://github.com/xewn/care-family-stories/issues/new?template=community.yml)
