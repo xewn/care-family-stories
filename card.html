@@ -27,6 +27,7 @@
     #visit h1 { font-size:1.8em; }
     #visit .fields { margin:.8em 0; }
     #visit label { display:block; font-weight:bold; margin:.5em 0 .1em; }
+    #visit [hidden] { display:none !important; }
     #visit input { display:block; width:100%; padding:.35em; min-height:2.2em; border:1px solid #53685d; border-radius:3px; font:inherit; }
     #visit button { font:inherit; margin:.4em 0; padding:.4em .8em; }
     .on-paper { display:none; }
@@ -46,13 +47,20 @@
     <p class="screen-only"><a href="card.html">返回扫码听故事卡</a></p>
     <h1 id="visit-title">欢迎来听一篇故事</h1>
     <p>来社区坐坐，选一篇普通话故事听。您可以自己调音量，想停就停。现场有设备，空手来也可以。试听免费，无需报名。</p>
-    <p class="screen-only">站方先确认可免费到场、无需报名、现场有设备，并与当班同事约好时间地点。可以在下方填好再打印，也可以打印后手写，再把纸条交给家庭。填写内容只在本页显示。</p>
+    <p class="screen-only">请先与当班同事确认场次免费、无需报名、现场有设备。填好时间、地点和接待岗位，可复制邀请文字，也可打印后交给家庭。空白页可打印手写。</p>
     <div class="fields">
       <label for="when">哪一天、几点到几点</label><input id="when" maxlength="44" autocomplete="off"><span class="on-paper" aria-hidden="true"></span>
       <label for="where">去哪儿（站点、地址和房间）</label><input id="where" maxlength="72" autocomplete="off"><span class="on-paper" aria-hidden="true"></span>
       <label for="desk">到了找哪个服务台或岗位</label><input id="desk" maxlength="40" autocomplete="off"><span class="on-paper" aria-hidden="true"></span>
     </div>
     <p>可以独自来，或和家人、邻居一起来。想先在家听，也可以用下面的二维码。</p>
+    <div class="screen-only" id="copy-tools" hidden>
+      <button type="button" id="copy-invite">复制家庭邀请文字</button>
+      <p role="status" id="copy-status"></p>
+      <label id="manual-label" hidden>长按或选中下方全文复制
+        <textarea id="manual-invite" readonly rows="7" style="width:100%;font:inherit"></textarea>
+      </label>
+    </div>
     <button class="screen-only" id="print-invite" type="button" hidden>打印邀请或保存为 PDF</button>
     <noscript><p class="screen-only">请使用浏览器的打印功能，也可以打印空白邀请后手写。</p></noscript>
   </section>
@@ -71,7 +79,7 @@
     <h2>没有网络，也能带回家</h2>
     <p>请站点工作人员把「听读故事.html」复制到您的设备或 U 盘。用浏览器打开这个文件，就能离线听。</p>
   </section>
-  <p class="home-card screen-only"><a href="#visit">站方打印家庭免费试听邀请</a></p>
+  <p class="home-card screen-only"><a href="#visit">站方准备家庭免费试听邀请</a></p>
 </main>
 <script>
   const visit = document.querySelector("#visit");
@@ -86,5 +94,42 @@
   const printInvite = document.querySelector("#print-invite");
   printInvite.hidden = false;
   printInvite.addEventListener("click", () => window.print());
+  const copyTools = document.querySelector("#copy-tools");
+  const copyStatus = document.querySelector("#copy-status");
+  const manualLabel = document.querySelector("#manual-label");
+  const manual = document.querySelector("#manual-invite");
+  copyTools.hidden = false;
+  let revision = 0;
+  visit.addEventListener("input", () => {
+    revision++;
+    manualLabel.hidden = true;
+    manual.value = "";
+    copyStatus.textContent = "";
+  });
+  document.querySelector("#copy-invite").addEventListener("click", async () => {
+    const fields = ["when", "where", "desk"].map(id => document.getElementById(id));
+    const missing = fields.find(field => !field.value.trim());
+    if (missing) {
+      copyStatus.textContent = "请先填写“" + missing.labels[0].textContent + "”。";
+      missing.focus();
+      return;
+    }
+    const [when, where, desk] = fields.map(field => field.value.trim());
+    const text = `欢迎来听一篇普通话故事！\n时间：${when}\n地点：${where}\n到了请找：${desk}\n试听免费，无需报名。现场有设备，空手来也可以。`;
+    const current = ++revision;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (current !== revision) return;
+      manualLabel.hidden = true;
+      copyStatus.textContent = "已复制，可粘贴到本站常用的通知渠道。";
+    } catch {
+      if (current !== revision) return;
+      manual.value = text;
+      manualLabel.hidden = false;
+      manual.focus();
+      manual.select();
+      copyStatus.textContent = "请手动复制已选中的邀请文字。";
+    }
+  });
 </script>
 </body></html>
