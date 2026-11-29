@@ -18,4 +18,6 @@ Windows 语音包 v1.1.1 可用普通话选故事，也可点“我想问老年�
 
 旧版下载：Windows 电脑也可以用普通话选篇。下载后完整解压，保留 `audio` 文件夹，再双击「安心陪伴.exe」。若设备限制运行未签名程序，可直接使用上面的浏览器试听入口。[下载 Windows 离线语音包](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.0.0/family-speaker-windows.zip)。下载慢时，可用 [Windows 备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows.zip)。
 
-社区工作人员可[自愿登记免费员工试用或反馈纸卡、播放问题](https://github.com/xewn/care-family-stories/issues/new?template=community.yml)。请用自己的 GitHub 账号，只选择事项并保留预填标题。昵称和提交内容将公开，请勿填写姓名、机构名称、联系方式、住址或健康资料，也请勿上传图片。
+社区工作人员用一台手机就能做一次[五分钟员工演示](https://xewn.github.io/care-family-stories/staff-trial.html)。免账号，可在页上勾选哪些操作需要提示，打印一张 A4 或保存为 PDF，留给站点下次使用。
+
+需要向项目反馈时，可[自愿登记员工试用或反馈纸卡、播放问题](https://github.com/xewn/care-family-stories/issues/new?template=community.yml)。请用自己的 GitHub 账号，只选择事项并保留预填标题。昵称和提交内容将公开，请勿填写姓名、机构名称、联系方式、住址或健康资料，也请勿上传图片。

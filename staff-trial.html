@@ -4,10 +4,28 @@
 <title>五分钟员工演示 · 随身听故事</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203d32;font:1.2rem/1.65 "Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:37rem;margin:auto;padding:1.25rem}h1{font-size:2rem;line-height:1.25}h2{font-size:1.3rem;margin-bottom:0}p{margin:.45rem 0 1rem}section{border-top:1px solid #768879;padding:.4rem 0}a{color:#21513a;text-underline-offset:.15em}a:focus-visible{outline:3px solid #a74e00;outline-offset:3px}
+
+#receipt{margin:1.5rem 0;border-top:3px solid #21513a}
+fieldset{min-width:0;margin:0 0 1rem;padding:.5rem .75rem;border:1px solid #768879}
+legend{font-weight:bold;padding:0 .2rem}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .4rem}
+.choices label{display:flex;align-items:center;min-height:44px;gap:.4rem;cursor:pointer}
+input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a74e00;outline-offset:2px}
+#minutes{width:5rem;border:1px solid #566d5b;border-radius:.2rem;padding:.2rem}
+@page{size:A4 portrait;margin:18mm}
+@media print{
+  body{background:white;color:black;font:12pt/1.5 "Microsoft YaHei",sans-serif}
+  main{max-width:none;padding:0}main>:not(#receipt),#receipt .screen{display:none}
+  #receipt{margin:0;padding:0;border:0}#receipt h2{margin:0 0 3mm;font-size:20pt}
+  fieldset{margin:0 0 3mm;padding:1mm 3mm 2mm;break-inside:avoid}
+  .choices{grid-template-columns:repeat(4,1fr)}.choices label{min-height:0}
+  .choices input{display:none}.choices span::before{content:"□ "}.choices input:checked+span::before{content:"■ "}
+  #minutes{appearance:textfield;border:0;border-bottom:1px solid black;border-radius:0;background:transparent;outline:none;caret-color:transparent}
+  #minutes::-webkit-inner-spin-button,#minutes::-webkit-outer-spin-button{display:none}
+}
 </style></head><body><main>
 <a href="./">返回家庭故事首页</a>
 <h1>五分钟员工演示</h1>
-<p>拿一部手机或一台能出声的电脑，把音量调低。两名同事可以轮流操作，一个人也可以试。全程免费，无需登录或填写资料。</p>
+<p>拿一部手机或一台能出声的电脑，把音量调低。两名同事可以轮流操作，一个人也可以试。演练结束后填写<a href="#receipt">站方自留回执</a>。全程免费，无需登录或填写资料。</p>
 <section><h2>先听一段，再自己停下来</h2>
 <p><a href="./#garden">打开《小花园》</a>，点“播放《小花园》”。听到故事后点“停止播放”，确认声音停下。用浏览器的返回键回到这一步。</p></section>
 <section><h2>换人试试另一篇</h2>
@@ -15,9 +33,59 @@
 <section><h2>看看纸卡能不能带路</h2>
 <p><a href="card.html">打开故事纸卡</a>。有另一部手机时，扫纸卡上的码，看能否回到家庭故事首页。只有一台设备时，找出卡上印的网址即可。</p></section>
 <section><h2>想试问老年餐？用这一项替换纸卡练习</h2>
-<p>手边有 Windows 电脑，可<a href="downloads/family-speaker-windows-v1.1.1.zip" download>下载 Windows 语音包</a>，完整解压后打开“安心陪伴.exe”。请同事点“说一句”，同意开麦后说“哪里可以吃老年餐”，再试按钮“我想问老年餐”。纸上分别记下口令和按钮是独立完成、需要提示还是未完成。</p>
-<p>手机或电脑都可<a href="chengdu-meals.html">打开成都助餐纸条</a>或<a href="chengdu-meals.html" download="成都助餐纸条.html">保存纸条</a>。纸条更新后，可看地址、听电话或打印。两人扮演顾客和食堂员工，练习问“今天午餐对外开放吗？几点到、多少钱、要提前订吗？”这一步只在同事间练习，记录标为员工演练。家庭实际咨询和用餐另行核实。</p></section>
+<p>手边有 Windows 电脑，可<a href="downloads/family-speaker-windows-v1.1.1.zip" download>下载 Windows 语音包</a>，完整解压后打开“安心陪伴.exe”。请同事点“说一句”，同意开麦后说“哪里可以吃老年餐”，再试按钮“我想问老年餐”。在下方回执里分别记录口令和按钮的操作结果。</p>
+<p>手机或电脑都可<a href="chengdu-meals.html">打开成都助餐纸条</a>或<a href="chengdu-meals.html" download="成都助餐纸条.html">保存纸条</a>。打开后可看地址、听电话或打印。两人扮演顾客和食堂员工，练习问“今天午餐对外开放吗？几点到、多少钱、要提前订吗？”这一步只在同事间练习，记录标为员工演练。家庭实际咨询和用餐另行核实。</p></section>
 <p>两人各说一个需要提示的地方，再决定是否愿意安排下一次试用。</p>
+<section id="receipt" aria-labelledby="receipt-title">
+<h2 id="receipt-title">员工演练回执（站方自留）</h2>
+<p>每项选一种结果；跳过的项目选“未试”。只记同事的操作情况，不填写联系方式或老人资料。</p>
+<p class="screen">可先打印空白回执在纸上勾选，也可在此填写后，从浏览器菜单选择“打印”，打印到纸上或保存为 PDF。请在关闭本页前保存。</p>
+<fieldset><legend>播放并停止《小花园》</legend>
+<div class="choices">
+  <label><input type="radio" name="garden" value="独立"><span>独立</span></label>
+  <label><input type="radio" name="garden" value="需提示"><span>需提示</span></label>
+  <label><input type="radio" name="garden" value="未完成"><span>未完成</span></label>
+  <label><input type="radio" name="garden" value="未试"><span>未试</span></label>
+</div></fieldset>
+<fieldset><legend>换人播放并停止《屋檐下的雨》</legend>
+<div class="choices">
+  <label><input type="radio" name="rain" value="独立"><span>独立</span></label>
+  <label><input type="radio" name="rain" value="需提示"><span>需提示</span></label>
+  <label><input type="radio" name="rain" value="未完成"><span>未完成</span></label>
+  <label><input type="radio" name="rain" value="未试"><span>未试</span></label>
+</div></fieldset>
+<fieldset><legend>用故事纸卡扫码或找到网址</legend>
+<div class="choices">
+  <label><input type="radio" name="card" value="独立"><span>独立</span></label>
+  <label><input type="radio" name="card" value="需提示"><span>需提示</span></label>
+  <label><input type="radio" name="card" value="未完成"><span>未完成</span></label>
+  <label><input type="radio" name="card" value="未试"><span>未试</span></label>
+</div></fieldset>
+<fieldset><legend>用 Windows 说口令问老年餐</legend>
+<div class="choices">
+  <label><input type="radio" name="voice" value="独立"><span>独立</span></label>
+  <label><input type="radio" name="voice" value="需提示"><span>需提示</span></label>
+  <label><input type="radio" name="voice" value="未完成"><span>未完成</span></label>
+  <label><input type="radio" name="voice" value="未试"><span>未试</span></label>
+</div></fieldset>
+<fieldset><legend>点击 Windows 的“我想问老年餐”</legend>
+<div class="choices">
+  <label><input type="radio" name="button" value="独立"><span>独立</span></label>
+  <label><input type="radio" name="button" value="需提示"><span>需提示</span></label>
+  <label><input type="radio" name="button" value="未完成"><span>未完成</span></label>
+  <label><input type="radio" name="button" value="未试"><span>未试</span></label>
+</div></fieldset>
+<fieldset><legend>打开助餐纸条，与同事练习询问</legend>
+<div class="choices">
+  <label><input type="radio" name="meal" value="独立"><span>独立</span></label>
+  <label><input type="radio" name="meal" value="需提示"><span>需提示</span></label>
+  <label><input type="radio" name="meal" value="未完成"><span>未完成</span></label>
+  <label><input type="radio" name="meal" value="未试"><span>未试</span></label>
+</div></fieldset>
+<p><label for="minutes">本次演练实测用时（选填）</label> <input id="minutes" type="number" min="0" step="any" inputmode="decimal"> 分钟</p>
+<p>回执由站方保管，填写和打印均不会发送给运营方。运营方仅登记实际收到的反馈。</p>
+<p>已在试点网内、准备申请下一次试用的工作人员，请从站点工具下载页进入“站点试点意向”。</p>
+</section>
 <p>走完上面的步骤后，可<a href="https://github.com/xewn/care-family-stories/issues/new?template=community.yml" rel="noreferrer">自愿回报“我已完成员工演示”</a>。请用自己的 GitHub 账号登录，选择对应事项并勾选公开确认。昵称和提交内容公开，请勿填写个人资料。也可<a href="./">直接返回继续听，无需注册</a>。</p>
 <p><a href="./">回家庭首页继续听故事</a></p>
 </main></body></html>
