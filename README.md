@@ -2,7 +2,7 @@
 
 两篇固定的普通话故事《小花园》和《屋檐下的雨》，文字和录音均由人工智能生成。无需账号即可试听，也可下载后离线打开。
 
-- 成都青羊的家庭可以听地址和咨询电话，点号码打开拨号界面，也可以打印一张纸带走。[助餐查询纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html)
+- 成都青羊的家庭可以听地址和咨询电话，点号码打开拨号界面，也可以打印一张纸带走。[助餐查询纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html) · [保存一页 A4 打印版（PDF）](https://xewn.github.io/care-family-stories/chengdu-meals.pdf)
 - [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
 - [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
 - 想断网听，打开录音版，点「保存到手机，断网也能听」。录音和故事会一起保存。[打开录音版](https://xewn.github.io/care-family-stories/family-stories.html) · [备用下载](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)
