@@ -42,6 +42,8 @@ main a{overflow-wrap:anywhere}.story-choice{display:flex;flex-wrap:wrap;gap:.4re
 #garden,#rain,#bag{scroll-margin-top:min(45vh,8rem)}
 
 main { container-type: inline-size; }
+[data-story-speed][aria-pressed="true"] { background: #305c45; color: white; }
+[data-story-speed][aria-pressed="true"]::before { content: "✓ "; }
 @container (max-width: 15rem) {
   .controls { display: contents; }
   #stop:enabled { position: sticky; top: 0; z-index: 1; }
@@ -348,10 +350,24 @@ window.addEventListener("pagehide", stopStory);
   for (const [story, section] of sections) {
     const player = section.querySelector("audio");
     const play = section.querySelector("[data-play]");
+    const speed = document.createElement("button");
+    speed.textContent = "慢一点听";
+    speed.setAttribute("aria-pressed", "false");
+    speed.dataset.storySpeed = "";
+    play.after(speed);
+    speed.addEventListener("click", () => {
+      const slow = speed.getAttribute("aria-pressed") !== "true";
+      for (const entry of sections.values()) {
+        const audio = entry.querySelector("audio");
+        audio.defaultPlaybackRate = audio.playbackRate = slow ? 0.8 : 1;
+        entry.querySelector("[data-story-speed]").setAttribute("aria-pressed", String(slow));
+      }
+      statusText.textContent = slow ? "已调为慢速。再点“慢一点听”可恢复原速。" : "已恢复原速。";
+    });
     const save = document.createElement("button");
     save.textContent = "在本机记住这里";
     save.hidden = true;
-    play.after(save);
+    speed.after(save);
     player.addEventListener("playing", () => { save.hidden = false; });
     player.addEventListener("timeupdate", () => { save.hidden = active !== player || !player.currentTime; });
     save.addEventListener("click", () => {
