@@ -1,0 +1,27 @@
+name: 社区工作人员公开登记
+description: 自愿组织一次免费员工试用，或反馈纸卡和播放问题。
+title: "社区工作人员公开登记"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用自己的 GitHub 账号，只选择一项，保留上面的预填标题。提交后，任何人都可以看到您的 GitHub 昵称和提交内容。
+
+        请勿填写机构名、电话、姓名、住址、健康资料，也请勿上传图片。员工试用免费，由您自行组织。这里不收款，也不安排回电。
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: 我想公开提出的事项
+      options:
+        - 我愿意自行组织一次免费员工试用
+        - 纸卡有问题
+        - 播放有问题
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-consent
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我了解我的 GitHub 昵称和提交内容将公开，并自愿提交。
+          required: true
