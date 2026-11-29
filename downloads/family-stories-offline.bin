@@ -75,7 +75,7 @@ main a{overflow-wrap:anywhere}.story-jump{display:inline-block;min-height:48px}
 <section aria-labelledby="take-home">
 <h2 id="take-home">在家接着听</h2>
 <details id="listen-again" hidden><summary>七天后再听（可选）</summary>
-<p>下次想听，可以在纸上记下 <strong id="listen-date"></strong>，也可以把这一天加到自己的日历里。</p>
+<p><span id="listen-origin">从今天起预排，七天后是</span> <strong id="listen-date"></strong>。想再听时，可以把这一天记在纸上或加到自己的日历里。</p>
 <button type="button" id="save-calendar">下载一次听故事日程</button>
 <p>从下载目录打开日历文件，核对日期后自行确认添加。文件在本机生成。已添加的日程可在自己的日历中删除。</p>
 </details>
@@ -120,18 +120,28 @@ main a{overflow-wrap:anywhere}.story-jump{display:inline-block;min-height:48px}
       }
     });
   }
+  let firstReminderDay;
+  let displayedDay;
   function showDate(now) {
-    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7, 12);
+    const day = firstReminderDay || new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7, 12);
     document.querySelector("#listen-date").textContent =
       `${day.getFullYear()}年${day.getMonth() + 1}月${day.getDate()}日`;
-    return day;
+    displayedDay = day;
+  }
+  for (const audio of document.querySelectorAll("section audio")) {
+    audio.addEventListener("playing", () => {
+      if (firstReminderDay || audio.paused || audio.ended) return;
+      showDate(new Date());
+      firstReminderDay = displayedDay;
+      document.querySelector("#listen-origin").textContent = "从本次打开页面后第一次播放算起，七天后是";
+    });
   }
   showDate(new Date());
   panel.addEventListener("toggle", () => { if (panel.open) showDate(new Date()); });
   panel.hidden = false;
   button.addEventListener("click", () => {
     const now = new Date();
-    const day = showDate(now);
+    const day = displayedDay;
     const pad = n => String(n).padStart(2, "0");
     const date = `${day.getFullYear()}${pad(day.getMonth() + 1)}${pad(day.getDate())}`;
     const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
