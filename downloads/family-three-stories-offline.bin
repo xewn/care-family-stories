@@ -45,10 +45,10 @@ main a{overflow-wrap:anywhere}.story-choice{display:flex;flex-wrap:wrap;gap:.4re
 <body><main>
 <h1>随身听故事</h1>
 <nav class="story-choice" aria-label="选一篇听"><a href="#garden">听《小花园》</a><a href="#rain">听《屋檐下的雨》</a><a href="#bag">听《布袋上的月亮》</a></nav>
-<p>两篇故事和普通话录音都在这个文件里。文字和声音均由人工智能生成。</p>
-<p id="save" hidden><a download="随身听故事.html">保存到手机，断网也能听</a></p>
+<p>三篇故事和普通话录音都在这个文件里。文字和声音均由人工智能生成。</p>
+<p id="save" hidden><a download="三篇随身听故事.html">保存到手机，断网也能听</a></p>
 <details><summary>保存后，下次从哪里打开？</summary>
-<p>安卓手机打开 Chrome 的「下载内容」。Windows 电脑打开 Edge，按 Ctrl + J。找到「随身听故事.html」，点开就能听。</p>
+<p>安卓手机打开 Chrome 的「下载内容」。Windows 电脑打开 Edge，按 Ctrl + J。找到「三篇随身听故事.html」，点开就能听。</p>
 <p><a href="https://xewn.github.io/care-family-stories/offline-help.html">查看大字版和录音版的保存步骤</a></p>
 </details>
 <div class="controls" hidden>
