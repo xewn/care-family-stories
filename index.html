@@ -55,7 +55,7 @@ main a{overflow-wrap:anywhere}.story-choice{display:flex;flex-wrap:wrap;gap:.4re
 </details>
 <div class="controls" hidden>
   <p id="status" role="status" tabindex="-1">选一篇故事，点「播放」。</p>
-  <button id="stop" disabled>停止播放</button>
+  <button id="stop" aria-keyshortcuts="Escape" disabled>停止播放（Esc）</button>
   <div id="after-story" role="group" aria-label="故事播完后的选择" tabindex="-1" hidden>
     <button id="finish">今天听到这里</button><button id="next">接着听另一篇</button>
   </div>
@@ -245,7 +245,19 @@ function stopStory() {
   stopButton.disabled = true;
   statusText.textContent = "播放已停止。";
 }
-stopButton.addEventListener("click", stopStory);
+function stopFromPage() {
+  const play = active && active.closest("section").querySelector("[data-play]");
+  const returnFocus = document.activeElement === stopButton;
+  stopStory();
+  if (returnFocus && play) play.focus();
+}
+stopButton.addEventListener("click", stopFromPage);
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || event.defaultPrevented || event.isComposing || !active ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  stopFromPage();
+});
 document.querySelector("#finish").addEventListener("click", () => {
   clearChoices();
   statusText.textContent = "今天听到这里。";
