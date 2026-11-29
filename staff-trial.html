@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-7nTeT3QoVZl8ZD2RPjRDtYSyf7dmiY+AnOf047iwaOk='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-7h868G+IqnOWpCGACeSrMXmZiUpUkJWzag77qZu6ykg='; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>员工演示 · 五分钟试用与半小时交班演练</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203d32;font:1.2rem/1.65 "Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:37rem;margin:auto;padding:1.25rem}h1{font-size:2rem;line-height:1.25}h2{font-size:1.3rem;margin-bottom:0}p{margin:.45rem 0 1rem}section{border-top:1px solid #768879;padding:.4rem 0}a{color:#21513a;text-underline-offset:.15em}a:focus-visible{outline:3px solid #a74e00;outline-offset:3px}
@@ -24,7 +24,7 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
 }
 </style>
 <style media="screen">
-#prepare,#make-rehearsal{font:inherit;color:#203d32;padding:.25rem .75rem;min-height:44px;cursor:pointer}
+#prepare,#make-rehearsal,#save-proposal{font:inherit;color:#203d32;padding:.25rem .75rem;min-height:44px;cursor:pointer}
 #rehearsal-time{max-width:100%;min-height:44px}
 #rehearsal-card{padding:.75rem;border:2px solid #385d49;background:white;overflow-wrap:anywhere}
 #prepare:focus-visible{outline:3px solid #a74e00;outline-offset:3px}
@@ -33,7 +33,7 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
 <h1>员工演示</h1>
 <p>五分钟就能试一次。拿一部手机或一台能出声的电脑，把音量调低。两名同事可以轮流操作，一个人也可以试。演练结束后填写<a href="#receipt">站方自留回执</a>。全程免费，无需登录或填写资料。</p>
 <p><a href="#self-demo">自己带一场半小时员工演练，练到下一班能接手</a></p>
-<p><a href="#rehearsal-calendar">和同事定个半小时试听的时间</a></p>
+<p><a href="#rehearsal-calendar">把免费试听建议交给本站负责人，商量半小时时间</a></p>
 <p><a href="#schedule">想请项目人员一起做半小时员工演示？</a></p>
 <section id="offline"><h2>带到没网的地方用</h2>
 <p>两篇故事、纸卡、助餐录音和回执都在一个文件里。出发前保存，再从系统“下载”里用浏览器打开“五分钟员工演示.html”。</p>
@@ -121,10 +121,16 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
 <p>回执由站方保管，填写和打印均不会发送给运营方。运营方仅登记实际收到的反馈。</p>
 <p>已在试点网内、准备申请下一次试用的工作人员，请从站点工具下载页进入“站点试点意向”。</p>
 </section>
-<section id="rehearsal-calendar"><h2>给本站员工留半小时试听</h2>
-<p>和同事商量好时间，在下方选开始时刻，就能截图或抄下试听安排。时间按设备当地时间显示，只供站内自用。</p>
+<section id="rehearsal-calendar"><h2>请值班负责人决定是否留半小时试听</h2>
+<div id="staff-proposal">
+<p>建议本站免费试一次听故事和交班。请值班负责人回复提议的同事，说明是否愿意试。愿意的话，一起定下哪天哪半小时、在哪张桌旁、由哪位当班同事带场。也可以回复“改天再说”或“这次不安排”。</p>
+<p>准备一部能出声的手机或一台电脑、纸笔或本机备忘录。交班人先播放并停止《小花园》，接班人试《屋檐下的雨》。写下从哪里打开、哪一步要提示、下一班先做什么。接班人照条再试。只有一人当班也能分两次练。</p>
+<p>首场由本站员工自己带，只记操作中需要提示的步骤，无需邀请家庭、收集家属资料或登录账号。场地没网时，请提前从演练页保存“五分钟员工演示.html”。</p>
+<p>请把建议当面交给负责人，或通过本站平时的交班渠道转交。需要项目人员到场时，另行商量。<a href="https://xewn.github.io/care-family-stories/staff-trial.html#self-demo">查看半小时演练步骤</a>。</p></div>
+<p>可直接截图转交，也可下载文字建议。已有拟议时段时，可先填下方开始时间，建议中会附上本地日期和时间。</p>
 <div id="rehearsal-tools" hidden>
 <p><label for="rehearsal-time">试听开始时间</label><br><input id="rehearsal-time" type="datetime-local" required></p>
+<p><button type="button" id="save-proposal">下载给值班负责人的试听建议（文字）</button></p>
 <div id="rehearsal-card" hidden><strong>本站员工半小时试听</strong>
 <p id="rehearsal-period"></p>
 <p>带一部手机，打开演练步骤：<br><a href="https://xewn.github.io/care-family-stories/staff-trial.html#self-demo">https://xewn.github.io/care-family-stories/staff-trial.html#self-demo</a></p></div>
@@ -133,7 +139,8 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
 <p>想用日历提醒时，可下载日程文件，再从系统“下载”中打开并确认保存。需要改期时直接告诉同事。<a href="#self-demo">查看半小时演练步骤</a></p></section>
 <section id="schedule"><h2>商量半小时员工演示</h2>
 <p><a href="https://github.com/xewn/care-family-stories/issues/new?template=community.yml" rel="noreferrer">打开 GitHub 公开登记表</a>，登录后在“我想公开提出的事项”中选择“希望在本议题商量半小时员工演示”。提交后回到同一议题查看回复。</p>
-<p>昵称、表单和后续回复均公开。只讨论可公开的候选时段（北京时间）、设备类型和负责岗位。请勿写站名、地址、联系方式或老人资料。双方明确同意安排后才算已约。已接入试点网的机构也可从站点工具下载页进入“站点试点意向”私下商量。</p></section>
+<p>昵称、表单和后续回复均公开。只讨论可公开的候选时段（北京时间）、设备类型和负责岗位。请勿写站名、地址、联系方式或老人资料。双方明确同意安排后才算已约。</p>
+<p>在试点网络内，经办人可以<a href="https://care-device.hedou.top/station-interest/?purpose=staff-demo" rel="noreferrer">私下申请半小时员工演示</a>。此入口仅在试点网内可用，提交后请保管撤回码。</p></section>
 <p>走完上面的步骤后，可<a href="https://github.com/xewn/care-family-stories/issues/new?template=community.yml" rel="noreferrer">自愿回报“我已完成员工演示”</a>。请用自己的 GitHub 账号登录，选择对应事项并勾选公开确认。昵称和提交内容公开，请勿填写个人资料。也可<a href="./">直接返回继续听，无需注册</a>。</p>
 <p><a href="./">回家庭首页继续听故事</a></p>
 </main>
@@ -165,6 +172,23 @@ function showRehearsal() {
 }
 rehearsalTime.addEventListener("input", showRehearsal);
 rehearsalTime.addEventListener("change", showRehearsal);
+document.querySelector("#save-proposal").addEventListener("click", () => {
+  if (rehearsalTime.value && !showRehearsal()) {
+    rehearsalTime.focus();
+    return;
+  }
+  const proposal = document.querySelector("#staff-proposal");
+  const lines = ["本站员工半小时免费试听建议",
+    ...Array.from(proposal.querySelectorAll("p"), paragraph => paragraph.textContent),
+    rehearsalTime.value ? "拟议时间（当地时间）\n" + document.querySelector("#rehearsal-period").innerText : "时间待本站负责人和同事商定。",
+    proposal.querySelector("a").href];
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(["\uFEFF", lines.join("\r\n\r\n")], {type:"text/plain;charset=utf-8"}));
+  link.download = "给值班负责人的半小时试听建议.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  calendarStatus.textContent = "文字建议已生成。请在下载目录打开，转交本站值班负责人。";
+});
 document.querySelector("#make-rehearsal").addEventListener("click", () => {
   const rehearsal = showRehearsal();
   if (!rehearsal) {
