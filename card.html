@@ -46,7 +46,7 @@
   <section id="visit" aria-labelledby="visit-title">
     <p class="screen-only"><a href="card.html">返回扫码听故事卡</a></p>
     <h1 id="visit-title">欢迎来听一篇故事</h1>
-    <p>来社区坐坐，选一篇普通话故事听。您可以自己调音量，想停就停。现场有设备，空手来也可以。试听免费，无需报名。</p>
+    <p>来社区坐坐，这次听的是人工智能生成的故事和朗读。点篇名就能听，听故事不用开麦克风。您可以自己调音量，想停就停。现场有设备，空手来也可以。试听免费，无需报名。</p>
     <p class="screen-only">请先与当班同事确认场次免费、无需报名、现场有设备。填好时间、地点和接待岗位，可复制邀请文字，也可打印后交给家庭。空白页可打印手写。</p>
     <div class="fields">
       <label for="when">哪一天、几点到几点</label><input id="when" maxlength="44" autocomplete="off"><span class="on-paper" aria-hidden="true"></span>
@@ -115,7 +115,7 @@
       return;
     }
     const [when, where, desk] = fields.map(field => field.value.trim());
-    const text = `欢迎来听一篇普通话故事！\n时间：${when}\n地点：${where}\n到了请找：${desk}\n试听免费，无需报名。现场有设备，空手来也可以。`;
+    const text = `欢迎来听一篇普通话故事！\n这次听的是人工智能生成的故事和朗读。点篇名就能听，听故事不用开麦克风。\n时间：${when}\n地点：${where}\n到了请找：${desk}\n试听免费，无需报名。现场有设备，空手来也可以。`;
     const current = ++revision;
     try {
       await navigator.clipboard.writeText(text);
