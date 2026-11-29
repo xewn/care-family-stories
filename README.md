@@ -2,6 +2,7 @@
 
 两篇固定的普通话故事《小花园》和《屋檐下的雨》，文字和录音均由人工智能生成。无需账号即可试听，也可下载后离线打开。
 
+- [成都家庭助餐查询纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html)。可查看咨询电话、出发前询问的事项，也可打印带走。
 - [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
 - [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
 - [下载普通话录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)。打开文件，选故事后点播放，可随时暂停或停止。录音已保存在文件内。 下载较慢时，可[打开录音版](https://xewn.github.io/care-family-stories/family-stories.html)，点「保存到手机，断网也能听」。
