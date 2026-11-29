@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的一周故事卡</title>
+<style>
+* { box-sizing: border-box }
+body { max-width: 44rem; margin: 1rem auto; padding: 0 min(4vw, 1.2rem); font: 1.2rem/1.55 "Microsoft YaHei", sans-serif; color: #173429; background: white }
+h1 { font-size: 1.8em; line-height: 1.25; margin: .4em 0 }
+p { margin: .6em 0 }
+button { min-height: 44px; font: inherit; padding: .25em .8em; color: inherit }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 1em 0 }
+th, td { border: 1px solid #40584c; padding: .25em .1em; text-align: center; line-height: 1.35 }
+td { height: 2.3em }
+footer { border-top: 1px solid; padding-top: .55em }
+@page { size: A4 portrait; margin: 15mm }
+@media print {
+  body { max-width: none; margin: 0; padding: 0; color: black; font-size: 15pt }
+  h1 { font-size: 25pt }
+  button { display: none }
+  td { height: 11mm }
+  tr, footer { break-inside: avoid }
+}
+</style>
+</head>
+<body><main>
+<h1>我的一周故事卡</h1>
+<button type="button" onclick="window.print()">打印一张空白卡</button>
+<p><strong>第一次听故事是 ______ 月 ______ 日。</strong> 从这天起，连记七天。愿意记的时候，在纸上每天勾一格，也可以留空。</p>
+<p>当天自己想听，也实际听了，就勾“自己想听”。请人帮忙打开也算。如果只是别人带着听，勾“别人带着听”。只读了纸上的故事，勾“今天没听”。</p>
+<table aria-label="一周听故事记录">
+<thead><tr><th scope="col">哪一天</th><th scope="col">自己想听</th><th scope="col">别人带着听</th><th scope="col">今天没听</th><th scope="col">记不清</th></tr></thead>
+<tbody>
+<tr><th scope="row">第一天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><th scope="row">第二天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><th scope="row">第三天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><th scope="row">第四天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><th scope="row">第五天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><th scope="row">第六天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><th scope="row">第七天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+</tbody></table>
+<p><strong>用起来怎么样？</strong> 愿意的话，可圈一项。<br>
+没有困难　／　找不到或打不开　／　听不到声音<br>
+操作有困难　／　其他困难　／　不想说</p>
+<footer>这张卡归您保管，无须交回，也不用写姓名或电话。参加了站点试用的家庭，七天后可以凭试点户号口述，也可以跳过问题、拒绝回访，或凭户号退出并删除登记。</footer>
+</main></body></html>
