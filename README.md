@@ -1,7 +1,9 @@
 # 家庭故事随身听
 
-两篇固定的普通话故事《小花园》和《屋檐下的雨》，文字和录音均由人工智能生成。请选择一种版本下载，无需账号。
+两篇固定的普通话故事《小花园》和《屋檐下的雨》，文字和录音均由人工智能生成。无需账号即可试听，也可下载后离线打开。
 
+- [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
+- [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
 - [下载普通话录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)。打开文件，选故事后点播放，可随时暂停或停止。录音已保存在文件内。
 - [下载大字阅读版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)。打开文件即可看全文，也可调大字号。设备有本地中文声音时可以朗读。
 
