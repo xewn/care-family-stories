@@ -27,7 +27,7 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>安心照护 · 随身听故事</title>
-<meta name="description" content="免费听两篇普通话故事，随时停止，保存后断网也能听。成都青羊的家庭还可听老年餐的地址和咨询电话。">
+<meta name="description" content="免费听三篇普通话故事，随时停止，保存后断网也能听。成都青羊的家庭还可听老年餐的地址和咨询电话。">
 <link rel="canonical" href="https://xewn.github.io/care-family-stories/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203d32;font:1.2rem/1.65 "Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei",sans-serif}
@@ -39,15 +39,15 @@ audio{display:block;width:100%}[hidden]{display:none!important}.controls{positio
 .controls p{margin:0 0 .25rem}a{color:#244e3c}p{margin:.5rem 0}
 #after-story{display:flex;flex-wrap:wrap;gap:.5rem}#after-story button{flex:1 1 9rem}
 main a{overflow-wrap:anywhere}.story-choice{display:flex;flex-wrap:wrap;gap:.4rem}.story-choice a{display:inline-flex;align-items:center;min-height:48px;padding:.12em .45em;background:#305c45;color:white;border-radius:.45rem;text-decoration:none}
-#garden,#rain{scroll-margin-top:min(45vh,8rem)}
+#garden,#rain,#bag{scroll-margin-top:min(45vh,8rem)}
 </style>
 <link rel="alternate" type="application/rss+xml" title="安心照护 · 随身听故事" href="https://xewn.github.io/care-family-stories/family-stories.xml">
 </head>
 <body><main>
 <h1>随身听故事</h1>
-<nav class="story-choice" aria-label="选一篇听"><a href="#garden">听《小花园》</a><a href="#rain">听《屋檐下的雨》</a></nav>
+<nav class="story-choice" aria-label="选一篇听"><a href="#garden">听《小花园》</a><a href="#rain">听《屋檐下的雨》</a><a href="#bag">听《布袋上的月亮》</a></nav>
 <p>点播放听普通话故事，或直接读下方的大字。文字和声音均由人工智能生成。</p>
-<p id="save"><a href="downloads/family-stories-offline.bin" download="随身听故事.html">保存到手机，断网也能听</a></p>
+<p id="save"><a href="downloads/family-stories-offline.bin" download="随身听故事.html">保存《小花园》和《屋檐下的雨》到手机</a></p>
 <details><summary>下次想听：加到手机桌面，或打开下载的故事</summary>
 <p>安卓手机用 Chrome 打开本页，点右上角 ⋮，向下找「添加到主屏幕」，按提示确认。下次联网时，点桌面上的「安心照护 · 随身听故事」，再选想听的篇名。</p>
 <p>安卓手机打开 Chrome 的「下载内容」。Windows 电脑打开 Edge，按 Ctrl + J。找到「随身听故事.html」，点开就能听。</p>
@@ -82,9 +82,17 @@ main a{overflow-wrap:anywhere}.story-choice{display:flex;flex-wrap:wrap;gap:.4re
 <button type="button" hidden>复制这篇故事的网址</button>
 <p role="status">也可以长按上面的网址，选择复制链接。</p></details>
 </section>
+<section id="bag">
+<h2>布袋上的月亮</h2>
+<button data-play hidden>播放《布袋上的月亮》</button>
+<audio controls preload="none" aria-label="布袋上的月亮录音" src="family-bag.mp3"></audio>
+<p>早市散了，阿婆提着蓝布袋往家走。一颗蚕豆从袋底漏出来，骨碌碌滚到鞋尖。她弯腰捡起来，把剩下的豆子揣进衣兜。</p>
+<p>到家，她翻出一块黄布，剪成弯弯的月牙，把破洞补好。第二天，卖豆子的人把豆子轻轻倒进袋里，笑着说：“今天这袋子里，还装着个月亮呢。”</p>
+<p><a data-track-download href="family-bag.mp3" download="布袋上的月亮.mp3">保存《布袋上的月亮》录音（MP3）</a></p>
+</section>
 <section aria-labelledby="take-home">
 <h2 id="take-home">在家接着听</h2>
-<p>用播客播放器订阅两篇故事：把这个网址粘贴到播放器的订阅栏。<br><a href="https://xewn.github.io/care-family-stories/family-stories.xml">https://xewn.github.io/care-family-stories/family-stories.xml</a></p>
+<p>用播客播放器订阅普通话故事：把这个网址粘贴到播放器的订阅栏。<br><a href="https://xewn.github.io/care-family-stories/family-stories.xml">https://xewn.github.io/care-family-stories/family-stories.xml</a></p>
 <details id="listen-again" hidden><summary>七天后再听（可选）</summary>
 <p><span id="listen-origin">从今天起预排，七天后是</span> <strong id="listen-date"></strong>。想再听时，可以把这一天记在纸上或加到自己的日历里。</p>
 <button type="button" id="save-calendar">下载一次听故事日程</button>
@@ -327,7 +335,8 @@ for (const section of document.querySelectorAll("section")) {
       if (moveFocus) play.focus();
       return;
     }
-    offered = document.querySelector("section:not(#" + section.id + ") [data-play]");
+    const plays = Array.from(document.querySelectorAll("section [data-play]"));
+    offered = plays[(plays.indexOf(play) + 1) % plays.length];
     nextButton.textContent = "接着听《" + offered.closest("section").querySelector("h2").textContent + "》";
     choices.hidden = false;
     if (moveFocus) choices.focus();

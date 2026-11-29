@@ -1,13 +1,13 @@
 # 家庭故事随身听
 
-两篇固定的普通话故事《小花园》和《屋檐下的雨》，文字和录音均由人工智能生成。无需账号即可试听，也可下载后离线打开。
+可以免费听三篇普通话故事《小花园》《屋檐下的雨》和《布袋上的月亮》。文字和录音均由人工智能生成。无需账号，点篇名就能听，也可逐篇下载录音，或用播客播放器订阅。
 
 **社区工作人员可以先在本站安排半小时免费试听。** 一部能出声的手机就能练习播放、停止和交班。请把试听建议交给值班负责人，由负责人确认时段和场地。建议可以直接下载，无需 GitHub 账号。[下载给值班负责人的试听建议](https://xewn.github.io/care-family-stories/staff-trial.html#rehearsal-calendar)
 
 - 成都青羊的家庭可以听地址和咨询电话，点号码打开拨号界面，也可以打印一张纸带走。[助餐查询纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html) · [保存一页 A4 打印版（PDF）](https://xewn.github.io/care-family-stories/chengdu-meals.pdf)
 - [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
 - [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
-- 想断网听，在家庭首页点「保存到手机，断网也能听」。录音、故事和大按钮会一起保存。听到一半，可以点篇名暂停，再点一次从原处继续。点「停止播放」会回到开头。[打开家庭首页](https://xewn.github.io/care-family-stories/) · [下载首发录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)
+- 想断网听，在家庭首页点「保存《小花园》和《屋檐下的雨》到手机」。这两篇的录音、文字和大按钮会一起保存。《布袋上的月亮》可在篇末单独保存录音。听到一半，可以点篇名暂停，再点一次从原处继续。点「停止播放」会回到开头。[打开家庭首页](https://xewn.github.io/care-family-stories/) · [下载首发录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)
 - 想看大字，打开阅读版，点「保存故事，断网也能读」。可调字号，设备有中文声音时还可朗读。[打开大字阅读版](https://xewn.github.io/care-family-stories/reader.html) · [备用下载](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)
 
 [保存后，下次从哪里打开？](https://xewn.github.io/care-family-stories/offline-help.html)

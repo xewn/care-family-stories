@@ -4,7 +4,7 @@
     <title>安心照护 · 随身听故事</title>
     <link>https://xewn.github.io/care-family-stories/</link>
     <atom:link href="https://xewn.github.io/care-family-stories/family-stories.xml" rel="self" type="application/rss+xml"/>
-    <description>两篇简短的普通话故事，文字和声音均由人工智能生成。选一篇听，也可以在家庭网页上看大字全文。</description>
+    <description>简短的普通话故事，文字和声音均由人工智能生成。选一篇听，也可以在家庭网页上看大字全文。</description>
     <language>zh-CN</language>
     <itunes:author>安心照护</itunes:author>
     <itunes:category text="Fiction"/>
@@ -16,6 +16,15 @@
       <title>安心照护 · 随身听故事</title>
       <link>https://xewn.github.io/care-family-stories/</link>
     </image>
+    <item>
+      <title>布袋上的月亮</title>
+      <link>https://xewn.github.io/care-family-stories/#bag</link>
+      <description>一颗蚕豆从蓝布袋里滚出来，阿婆想到了一个补袋子的好办法。普通话朗读，文字和声音均由人工智能生成。</description>
+      <itunes:explicit>false</itunes:explicit>
+      <guid isPermaLink="false">urn:uuid:16b08b71-4f9e-42aa-a223-6ccd03629bd9</guid>
+      <pubDate>Sun, 29 Nov 2026 20:00:00 GMT</pubDate>
+      <enclosure url="https://xewn.github.io/care-family-stories/family-bag.mp3" length="524890" type="audio/mpeg"/>
+    </item>
     <item>
       <title>小花园</title>
       <link>https://xewn.github.io/care-family-stories/#garden</link>
