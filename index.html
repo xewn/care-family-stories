@@ -266,6 +266,13 @@ for (const section of document.querySelectorAll("section")) {
   const title = section.querySelector("h2").textContent;
   player.hidden = true;
   play.hidden = false;
+  function offerRetry() {
+    if (active !== player) return;
+    stopStory();
+    play.textContent = "重新播放《" + title + "》";
+    statusText.textContent = "录音未能播放。可以再点一次播放，或读下方的大字故事。";
+  }
+  player.addEventListener("error", () => { if (player.error) offerRetry(); });
   play.addEventListener("click", async () => {
     if (active === player && !player.paused) {
       player.pause();
@@ -279,11 +286,13 @@ for (const section of document.querySelectorAll("section")) {
     active = player;
     stopButton.disabled = false;
     statusText.textContent = "正在打开《" + title + "》。";
-    try { await player.play(); }
+    try {
+      if (player.error) player.load();
+      await player.play();
+    }
     catch (error) {
       if (active !== player || attempt !== currentAttempt || error.name === "AbortError") return;
-      stopStory();
-      statusText.textContent = "录音未能播放，可以继续阅读下面的故事。";
+      offerRetry();
     }
   });
   player.addEventListener("playing", () => {
