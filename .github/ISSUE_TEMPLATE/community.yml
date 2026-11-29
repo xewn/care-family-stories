@@ -1,5 +1,5 @@
 name: 社区工作人员公开登记
-description: 自愿组织一次免费员工试用，或反馈纸卡和播放问题。
+description: 登记免费员工试用意愿、回报已完成演示，或反馈纸卡和播放问题。
 title: "社区工作人员公开登记"
 body:
   - type: markdown
@@ -14,6 +14,7 @@ body:
       label: 我想公开提出的事项
       options:
         - 我愿意自行组织一次免费员工试用
+        - 我已完成员工演示
         - 纸卡有问题
         - 播放有问题
     validations:
