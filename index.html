@@ -40,6 +40,12 @@ audio{display:block;width:100%}[hidden]{display:none!important}.controls{positio
 #after-story{display:flex;flex-wrap:wrap;gap:.5rem}#after-story button{flex:1 1 9rem}
 main a{overflow-wrap:anywhere}.story-choice{display:flex;flex-wrap:wrap;gap:.4rem}.story-choice a{display:inline-flex;align-items:center;min-height:48px;padding:.12em .45em;background:#305c45;color:white;border-radius:.45rem;text-decoration:none}
 #garden,#rain,#bag{scroll-margin-top:min(45vh,8rem)}
+
+main { container-type: inline-size; }
+@container (max-width: 15rem) {
+  .controls { display: contents; }
+  #stop:enabled { position: sticky; top: 0; z-index: 1; }
+}
 </style>
 <link rel="alternate" type="application/rss+xml" title="安心照护 · 随身听故事" href="https://xewn.github.io/care-family-stories/family-stories.xml">
 </head>
