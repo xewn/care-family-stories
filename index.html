@@ -69,6 +69,11 @@ audio{display:block;width:100%}[hidden]{display:none!important}.controls{positio
 </section>
 <section aria-labelledby="take-home">
 <h2 id="take-home">在家接着听</h2>
+<details id="listen-again" hidden><summary>七天后再听（可选）</summary>
+<p>下次想听，可以在纸上记下 <strong id="listen-date"></strong>，也可以把这一天加到自己的日历里。</p>
+<button type="button" id="save-calendar">下载一次听故事日程</button>
+<p>从下载目录打开日历文件，核对日期后自行确认添加。文件在本机生成。已添加的日程可在自己的日历中删除。</p>
+</details>
 <p><a href="https://xewn.github.io/care-family-stories/reader.html">打开大字阅读版</a></p>
 <p><a href="https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.1.zip" download>下载 Windows 语音包：选故事、问老年餐</a><br>完整解压后，打开“安心陪伴.exe”，点“我想问老年餐”。没有中文声音时，可直接阅读答复。电脑装有简体中文语音识别时，也可说“哪里可以吃老年餐”。<a href="https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.1">发行说明和备用下载（GitHub）</a></p>
 <p><a href="https://xewn.github.io/care-family-stories/card.html">打印一张扫码听故事卡</a></p>
@@ -83,6 +88,40 @@ audio{display:block;width:100%}[hidden]{display:none!important}.controls{positio
 <p><a href="tel:12345" rel="noreferrer">在成都拨打 12345</a><br>可咨询养老补贴向哪里申请、社区养老服务由哪个部门办理。用电话接通当地非紧急政务服务热线。</p></aside>
 </main>
 <script>
+(() => {
+  const panel = document.querySelector("#listen-again");
+  const button = document.querySelector("#save-calendar");
+  function showDate(now) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7, 12);
+    document.querySelector("#listen-date").textContent =
+      `${day.getFullYear()}年${day.getMonth() + 1}月${day.getDate()}日`;
+    return day;
+  }
+  showDate(new Date());
+  panel.addEventListener("toggle", () => { if (panel.open) showDate(new Date()); });
+  panel.hidden = false;
+  button.addEventListener("click", () => {
+    const now = new Date();
+    const day = showDate(now);
+    const pad = n => String(n).padStart(2, "0");
+    const date = `${day.getFullYear()}${pad(day.getMonth() + 1)}${pad(day.getDate())}`;
+    const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Care Family Stories//ZH",
+      "BEGIN:VEVENT", `UID:listen-${date}@xewn.github.io`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${date}`, "SUMMARY:再听一段家庭故事", "TRANSP:TRANSPARENT",
+      "URL:https://xewn.github.io/care-family-stories/",
+      "END:VEVENT", "END:VCALENDAR", ""
+    ];
+    const file = new Blob([lines.join("\r\n")], {type: "text/calendar;charset=utf-8"});
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = `七天后再听-${date}.ics`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  });
+})();
+</script><script>
 const save = document.querySelector("#save");
 if (["https:", "http:"].includes(location.protocol)) {
   const license = Array.from(document.childNodes).find(node => node.nodeType === Node.COMMENT_NODE);
