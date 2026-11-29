@@ -45,7 +45,7 @@ main a{overflow-wrap:anywhere}.story-choice{display:flex;flex-wrap:wrap;gap:.4re
 </head>
 <body><main>
 <h1>随身听故事</h1>
-<nav class="story-choice" aria-label="选一篇听"><a href="#garden">听《小花园》</a><a href="#rain">听《屋檐下的雨》</a><a href="#bag">听《布袋上的月亮》</a></nav>
+<div hidden><button id="resume-bookmark"></button> <button id="clear-bookmark">清除记住的位置</button></div><nav class="story-choice" aria-label="选一篇听"><a href="#garden">听《小花园》</a><a href="#rain">听《屋檐下的雨》</a><a href="#bag">听《布袋上的月亮》</a></nav>
 <p>点播放听普通话故事，或直接读下方的大字。文字和声音均由人工智能生成。</p>
 <p id="save"><a href="downloads/family-three-stories-offline.bin" download="三篇随身听故事.html">保存三篇故事，断网也能听</a></p>
 <details><summary>下次想听：加到手机桌面，或打开下载的故事</summary>
@@ -344,4 +344,57 @@ for (const section of document.querySelectorAll("section")) {
 }
 document.querySelector(".controls").hidden = false;
 window.addEventListener("pagehide", stopStory);
+</script><script>(() => {
+  const key = "care-family-stories.bookmark.v1";
+  const resume = document.querySelector("#resume-bookmark");
+  const clear = document.querySelector("#clear-bookmark");
+  const sections = new Map(Array.from(document.querySelectorAll("section[id] audio"), audio => [audio.closest("section").id, audio.closest("section")]));
+  let mark = null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved && sections.has(saved.story) && Number.isInteger(saved.second) && saved.second >= 0 && saved.second < 3600) mark = saved;
+  } catch { /* Some file viewers disable local storage. Playback stays available. */ }
+
+  function render() {
+    resume.parentElement.hidden = !mark;
+    if (mark) resume.textContent = `接着听《${sections.get(mark.story).querySelector("h2").textContent}》（第 ${mark.second} 秒）`;
+  }
+  function forget() {
+    try { localStorage.removeItem(key); }
+    catch { statusText.textContent = "未能清除，请检查浏览器的本机存储设置。"; return; }
+    mark = null;
+    render();
+    statusText.textContent = "已清除上次记住的位置。";
+  }
+  for (const [story, section] of sections) {
+    const player = section.querySelector("audio");
+    const play = section.querySelector("[data-play]");
+    const save = document.createElement("button");
+    save.textContent = "在本机记住这里";
+    save.hidden = true;
+    play.after(save);
+    player.addEventListener("playing", () => { save.hidden = false; });
+    player.addEventListener("timeupdate", () => { save.hidden = active !== player || !player.currentTime; });
+    save.addEventListener("click", () => {
+      if (active !== player) return;
+      const next = {story, second: Math.floor(player.currentTime)};
+      try { localStorage.setItem(key, JSON.stringify(next)); }
+      catch { statusText.textContent = "当前浏览器不能保存位置。可以记下篇名和秒数：" + section.querySelector("h2").textContent + "，第 " + next.second + " 秒。"; return; }
+      mark = next;
+      render();
+      statusText.textContent = "已记住。下次用同一浏览器打开本页，可从第 " + mark.second + " 秒接着听。";
+    });
+  }
+  resume.addEventListener("click", () => {
+    if (!mark) return;
+    const section = sections.get(mark.story);
+    const player = section.querySelector("audio");
+    const play = section.querySelector("[data-play]");
+    player.currentTime = mark.second;
+    if (active !== player || player.paused) play.click();
+    play.focus();
+  });
+  clear.addEventListener("click", () => { forget(); if (!mark) document.querySelector(".story-choice a").focus(); });
+  render();
+})();
 </script></body></html>
