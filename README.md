@@ -8,3 +8,5 @@
 - [下载大字阅读版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)。打开文件即可看全文，也可调大字号。设备有本地中文声音时可以朗读。
 
 在手机或电脑的“下载”中找到保存的 HTML 文件，选择浏览器打开。文件保存后可以断网使用。若手机预览页没有播放按钮，请在浏览器中打开录音版。
+
+Windows 电脑也可以用普通话选篇。下载后完整解压，保留 `audio` 文件夹，再双击「安心陪伴.exe」。若设备限制运行未签名程序，可直接使用上面的浏览器试听入口。[下载 Windows 离线语音包](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.0.0/family-speaker-windows.zip)
