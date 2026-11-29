@@ -1,0 +1,40 @@
+name: 社区工作人员首场回报
+description: 首次活动结束后，自愿回报是真实家庭场次还是员工演练。
+title: "社区工作人员首场回报"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请当班工作人员在活动结束后填写。每场由一位同事提交一次，保留预填标题，提交后记下议题编号。GitHub 昵称和提交内容会公开。只选以下项目，纸表、家庭情况和联系方式由站方私下保管。
+
+        如需更正，请编辑原议题正文。要撤回统计，把场次改为“撤回本条回报”，结果改为“只回报场次”。GitHub 可能保留编辑历史。
+  - type: dropdown
+    id: session-kind
+    attributes:
+      label: 本次活动
+      options:
+        - 已举办有家庭参加的真实首场
+        - 已完成仅有员工参加的演练
+        - 撤回本条回报
+    validations:
+      required: true
+  - type: dropdown
+    id: observed-result
+    attributes:
+      label: 本场办理结果
+      description: 可选“只回报场次”。其余各项表示当班人员已向参加者确认的结果。
+      options:
+        - 只回报场次
+        - 确认有人听到故事
+        - 确认有人得到当餐供餐答复
+        - 听到故事和得到当餐答复两项均有确认
+        - 尚未确认任何一项
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-consent
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我了解我的 GitHub 昵称和提交内容将公开，并自愿提交。
+          required: true
