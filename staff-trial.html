@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-7h868G+IqnOWpCGACeSrMXmZiUpUkJWzag77qZu6ykg='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-QqEIrxR6BNg+I/78Uu7y+dbAZ8ZG3+TUOtYB2R3+2/E='; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>员工演示 · 五分钟试用与半小时交班演练</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203d32;font:1.2rem/1.65 "Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:37rem;margin:auto;padding:1.25rem}h1{font-size:2rem;line-height:1.25}h2{font-size:1.3rem;margin-bottom:0}p{margin:.45rem 0 1rem}section{border-top:1px solid #768879;padding:.4rem 0}a{color:#21513a;text-underline-offset:.15em}a:focus-visible{outline:3px solid #a74e00;outline-offset:3px}
@@ -42,7 +42,7 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
 <button type="button" id="prepare" hidden>准备离线文件（约 2 MB）</button>
 <a id="save" download="五分钟员工演示.html" hidden>保存离线演示</a>
 <span id="download-status" role="status"></span>
-<p><a id="preview" href="staff-trial-offline.html" data-sha256="e3bc728c25210242541427fa99e28bad9238d24793f0a00f74f95b0ad8230e92">直接打开整套演示</a></p>
+<p><a id="preview" href="staff-trial-offline.html" data-sha256="4d630a6ca525fcd05d02fd40eac6e476599f740fe56a254b59777fa067a8798b">直接打开整套演示</a></p>
 </section>
 <section id="garden"><h2>先听一段，再自己停下来</h2>
 <p><a href="./#garden">打开《小花园》</a>，点“播放《小花园》”。听到故事后点“停止播放”，确认声音停下。用浏览器的返回键回到这一步。</p></section>
@@ -123,6 +123,11 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
   <label><input type="radio" name="handover" value="未试"><span>未试</span></label>
 </div></fieldset>
 <p><label for="minutes">本次演练实测用时（选填）</label> <input id="minutes" type="number" min="0" step="any" inputmode="decimal"> 分钟</p>
+<p><label for="shift-note">给下一班的操作提示（选填，最多 160 字）</label><br>
+<textarea id="shift-note" maxlength="160" rows="3" style="width:100%;box-sizing:border-box;font:inherit" placeholder="例：从下载打开员工演示，提醒停止键的位置，再试《屋檐下的雨》。"></textarea><br>只记操作步骤，请勿填写姓名或联系方式。</p>
+<div class="screen"><button type="button" id="save-shift-receipt" hidden>保存本班结果给下一班（文字）</button>
+<p>原演示文件供每班重新填写。关闭前请保存文字回执，从“下载”中交给接班同事；断网也能打开。</p>
+<p id="shift-result" role="status"></p></div>
 <p>回执由站方保管，填写和打印均不会发送给运营方。运营方仅登记实际收到的反馈。</p>
 <p>已在试点网内、准备申请下一次试用的工作人员，请从站点工具下载页进入“站点试点意向”。</p>
 </section>
@@ -151,6 +156,36 @@ input{font:inherit;accent-color:#21513a}input:focus-visible{outline:3px solid #a
 <p><a href="./">回家庭首页继续听故事</a></p>
 </main>
 <script>
+const shiftSave = document.querySelector("#save-shift-receipt");
+shiftSave.hidden = false;
+shiftSave.addEventListener("click", () => {
+  const receipt = document.querySelector("#receipt");
+  const status = document.querySelector("#shift-result");
+  const minutes = receipt.querySelector("#minutes");
+  if (!minutes.reportValidity()) return;
+  if (!receipt.querySelector("input:checked")) {
+    status.textContent = "请至少勾选一项本班结果，再保存。";
+    receipt.querySelector("input").focus();
+    return;
+  }
+  const now = new Date();
+  const lines = ["本站员工试听交班回执", `保存时间（本地）　${now.toLocaleString()}`, ""];
+  for (const group of receipt.querySelectorAll("fieldset")) {
+    const choice = group.querySelector("input:checked");
+    lines.push(`${group.querySelector("legend").textContent}：${choice?.value || "未填写"}`);
+  }
+  lines.push("", `本班实测用时：${minutes.value ? minutes.value + " 分钟" : "未填写"}`,
+    `给下一班的操作提示：${document.querySelector("#shift-note").value.trim() || "未填写"}`);
+  const file = new Blob(["\uFEFF", lines.join("\r\n")], {type: "text/plain;charset=utf-8"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  const pad = n => String(n).padStart(2, "0");
+  link.download = `试听交班回执-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.txt`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  status.textContent = "请从系统“下载”打开文字回执，核对后交给接班同事。";
+});
+
 const prepare = document.querySelector("#prepare");
 const save = document.querySelector("#save");
 const preview = document.querySelector("#preview");
