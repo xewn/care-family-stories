@@ -2,17 +2,17 @@
 
 两篇固定的普通话故事《小花园》和《屋檐下的雨》，文字和录音均由人工智能生成。无需账号即可试听，也可下载后离线打开。
 
-- [成都家庭助餐查询纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html)。可查看咨询电话、出发前询问的事项，也可打印带走。
+- 成都青羊的家庭可以听地址和咨询电话，点号码打开拨号界面，也可以打印一张纸带走。[助餐查询纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html)
 - [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
 - [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
-- [下载普通话录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)。打开文件，选故事后点播放，可随时暂停或停止。录音已保存在文件内。 下载较慢时，可[打开录音版](https://xewn.github.io/care-family-stories/family-stories.html)，点「保存到手机，断网也能听」。
-- [下载大字阅读版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)。打开文件即可看全文，也可调大字号。设备有本地中文声音时可以朗读。 下载较慢时，可[打开大字阅读版](https://xewn.github.io/care-family-stories/reader.html)，点「保存故事，断网也能读」。
+- 想断网听，打开录音版，点「保存到手机，断网也能听」。录音和故事会一起保存。[打开录音版](https://xewn.github.io/care-family-stories/family-stories.html) · [备用下载](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)
+- 想看大字，打开阅读版，点「保存故事，断网也能读」。可调字号，设备有中文声音时还可朗读。[打开大字阅读版](https://xewn.github.io/care-family-stories/reader.html) · [备用下载](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)
 
 [保存后，下次从哪里打开？](https://xewn.github.io/care-family-stories/offline-help.html)
 
 在手机或电脑的“下载”中找到保存的 HTML 文件，选择浏览器打开。文件保存后可以断网使用。若手机预览页没有播放按钮，请在浏览器中打开录音版。
 
-Windows 语音包 v1.1.1 可用普通话选故事，也可点“我想问老年餐”或说“哪里可以吃老年餐”。小窗口或大字号下也能读完整答复。下载并完整解压后双击「安心陪伴.exe」。[下载 v1.1.1](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.1.1/family-speaker-windows-v1.1.1.zip) · [备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.1.zip) · [成都家庭助餐纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html)
+Windows 家庭版 v1.1.2 可边听边看两篇故事。电脑静音或录音文件缺失时，也能看全文。完整解压后打开「安心陪伴.exe」，点故事开始，点「停止并关麦」或按 Esc 即可停止。也可用普通话选故事、问老年餐。[下载 v1.1.2](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.2.zip) · [发行说明和备用下载](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.2) · [前一版 v1.1.1](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.1)
 
 [Windows v1.1.0](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.1.0/family-speaker-windows-v1.1.0.zip) · [v1.1.0 备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.0.zip)
 
