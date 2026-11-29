@@ -242,9 +242,37 @@ document.querySelector(".controls").hidden = false;
 window.addEventListener("pagehide", stopStory);
 
 const mealRecording = document.querySelector("#meal-recording");
-mealRecording.addEventListener("play", stopStory);
-document.querySelectorAll("section audio").forEach(audio => {
-  audio.addEventListener("play", () => mealRecording.pause());
+let mealSelected = false;
+function stopMeal() {
+  if (!mealSelected) return;
+  mealSelected = false;
+  mealRecording.pause();
+  mealRecording.currentTime = 0;
+  if (!active) {
+    stopButton.disabled = true;
+    statusText.textContent = "播放已停止。";
+    showMediaTitle("");
+  }
+}
+mealRecording.addEventListener("play", () => {
+  if (mealRecording.paused) return;
+  stopStory();
+  mealSelected = true;
+  stopButton.disabled = false;
+  statusText.textContent = "正在播放成都助餐地址和咨询电话。";
+  showMediaTitle("成都助餐地址和咨询电话");
 });
-window.addEventListener("pagehide", () => mealRecording.pause());
+mealRecording.addEventListener("pause", () => {
+  if (mealSelected && !mealRecording.ended) statusText.textContent = "助餐录音已暂停。";
+});
+mealRecording.addEventListener("ended", () => {
+  if (!mealSelected) return;
+  stopMeal();
+  statusText.textContent = "助餐录音播完了。";
+});
+document.querySelectorAll("section audio").forEach(audio => {
+  audio.addEventListener("play", () => { if (!audio.paused) stopMeal(); });
+});
+stopButton.addEventListener("click", stopMeal);
+window.addEventListener("pagehide", stopMeal);
 </script></body></html>
