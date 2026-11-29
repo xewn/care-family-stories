@@ -160,6 +160,15 @@ const statusText = document.querySelector("#status");
 const stopButton = document.querySelector("#stop");
 const choices = document.querySelector("#after-story");
 const nextButton = document.querySelector("#next");
+const familyTitle = document.title;
+function showMediaTitle(title) {
+  document.title = title ? title + " · " + familyTitle : familyTitle;
+  if (navigator.mediaSession && typeof MediaMetadata === "function") {
+    navigator.mediaSession.metadata = title
+      ? new MediaMetadata({title, album: familyTitle})
+      : null;
+  }
+}
 let active = null;
 let offered = null;
 let lastStory = false;
@@ -177,6 +186,7 @@ function stopStory() {
   active.pause();
   active.currentTime = 0;
   active = null;
+  showMediaTitle("");
   stopButton.disabled = true;
   statusText.textContent = "播放已停止。";
 }
@@ -220,6 +230,7 @@ for (const section of document.querySelectorAll("section")) {
   });
   player.addEventListener("playing", () => {
     if (active !== player || player.paused) return;
+    showMediaTitle(title);
     play.textContent = "播放《" + title + "》";
     statusText.textContent = "正在播放《" + title + "》。";
   });
