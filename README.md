@@ -4,8 +4,8 @@
 
 - [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
 - [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
-- [下载普通话录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)。打开文件，选故事后点播放，可随时暂停或停止。录音已保存在文件内。
-- [下载大字阅读版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)。打开文件即可看全文，也可调大字号。设备有本地中文声音时可以朗读。
+- [下载普通话录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)。打开文件，选故事后点播放，可随时暂停或停止。录音已保存在文件内。 下载较慢时，可[打开录音版](https://xewn.github.io/care-family-stories/family-stories.html)，点「保存到手机，断网也能听」。
+- [下载大字阅读版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)。打开文件即可看全文，也可调大字号。设备有本地中文声音时可以朗读。 下载较慢时，可[打开大字阅读版](https://xewn.github.io/care-family-stories/reader.html)，点「保存故事，断网也能读」。
 
 在手机或电脑的“下载”中找到保存的 HTML 文件，选择浏览器打开。文件保存后可以断网使用。若手机预览页没有播放按钮，请在浏览器中打开录音版。
 
