@@ -12,7 +12,9 @@
 
 在手机或电脑的“下载”中找到保存的 HTML 文件，选择浏览器打开。文件保存后可以断网使用。若手机预览页没有播放按钮，请在浏览器中打开录音版。
 
-Windows 语音包 v1.1.0 可用普通话选故事，也可点“我想问老年餐”或说“哪里可以吃老年餐”。下载并完整解压后双击「安心陪伴.exe」。[下载 v1.1.0](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.1.0/family-speaker-windows-v1.1.0.zip) · [备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.0.zip) · [成都家庭助餐纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html)
+Windows 语音包 v1.1.1 可用普通话选故事，也可点“我想问老年餐”或说“哪里可以吃老年餐”。小窗口或大字号下也能读完整答复。下载并完整解压后双击「安心陪伴.exe」。[下载 v1.1.1](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.1.1/family-speaker-windows-v1.1.1.zip) · [备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.1.zip) · [成都家庭助餐纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html)
+
+[Windows v1.1.0](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.1.0/family-speaker-windows-v1.1.0.zip) · [v1.1.0 备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.0.zip)
 
 旧版下载：Windows 电脑也可以用普通话选篇。下载后完整解压，保留 `audio` 文件夹，再双击「安心陪伴.exe」。若设备限制运行未签名程序，可直接使用上面的浏览器试听入口。[下载 Windows 离线语音包](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.0.0/family-speaker-windows.zip)。下载慢时，可用 [Windows 备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows.zip)。
 
