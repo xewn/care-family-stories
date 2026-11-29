@@ -1,16 +1,55 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>社区站点如何申请半小时员工演示 · 可打印意向单</title><meta name="description" content="已有试点网的同事可免账号代交员工演示意向并带回收件序号。站外可转交纸单，请愿意公开登记的同事协助。">
 <style>
 body{max-width:34rem;margin:2rem auto;padding:0 1rem;font:1.16rem/1.65 system-ui,sans-serif;color:#20392e}h1{font-size:1.55em}h2{font-size:1.14em}a{color:#165039;overflow-wrap:anywhere}@media print{body{margin:0;font-size:12pt}h1{margin-top:0}}
+label{display:block;margin:.65rem 0}input,select,button{box-sizing:border-box;max-width:100%;font:inherit;padding:.35rem .5rem}input,select{display:block;width:100%;min-height:44px}button{margin:.4rem .3rem .4rem 0;min-height:44px}fieldset{min-width:0;margin:.6rem 0;padding:.5rem .8rem}#draft-status{margin-top:0}h2{break-after:avoid}@media print{.screen{display:none}input,select{font:inherit;border:0;border-bottom:1px solid #555;background:white;color:black;appearance:none;min-height:1.5em}fieldset{break-inside:avoid}p,ol{margin:.4em 0}}
 </style></head><body><main>
 <h1>半小时员工演示意向单</h1>
 <p>本站想和项目人员商量一次半小时员工演示。经站方同意，可将本单保存到手机、打印或转给同事。保存和转交后，还需由经办人选以下一种方式提交。</p>
+<h2>站内交接记录</h2>
+<p>只填机构公开资料。点“保存已填意向单”后，可从下载目录重新打开、补记或交给经办同事。请在关闭前保存。填写、保存、打印都只留在本机，项目方要等经办人实际提交后才会收到。</p>
+<fieldset><legend>希望商量半小时员工演示</legend>
+<label>机构公开名称<input id="org" maxlength="96" autocomplete="off"></label>
+<label>机构公开电话或公用邮箱（选填）<input id="channel" maxlength="128" autocomplete="off"></label>
+<label>希望回访的时段（北京时间）<select id="slot"><option>无偏好</option><option>工作日上午</option><option>工作日下午</option><option>周末上午</option><option>周末下午</option></select></label>
+<label>交接进度<select id="stage"><option>待交同事</option><option>已交同事，等回执</option><option>已取回试点网收件序号</option><option>已取回公开议题编号</option></select></label>
+<label>返回的收件序号或议题编号（收到后再填）<input id="receipt" maxlength="32" autocomplete="off"></label>
+</fieldset>
+<div class="screen"><button type="button" id="save-local" hidden>保存已填意向单</button><button type="button" id="print-local" hidden>打印意向单</button>
+<p id="draft-status" role="status"></p></div>
 <h2>同事能接入试点网：免账号私下登记</h2>
 <ol><li>在已接入试点网的设备打开站点工具下载页，进入“站点试点意向”，选择“希望约半小时员工演示”。</li><li>填写机构公开名称、机构公开电话或公用邮箱。可选希望回访的时段，由经办人核对并勾选联系意愿后提交。</li><li>把确认页的收件序号交回本站。首次收件时请私下保管撤回码，可凭码修改或撤回待交接意向。运营将通过机构公示渠道核实，双方确认时段后才算约好。</li></ol>
-<p>交回本站的收件序号　________________</p>
+
 <h2>在试点网外：请愿意公开登记的同事代交</h2>
 <p>经站方同意，请有 GitHub 账号的同事联网打开以下公开登记表，登录后选择“希望在本议题商量半小时员工演示”，确认愿意公开再提交。昵称、所选事项和回复均公开。请勿发布本单、站名、人名、电话、地址、撤回码或家庭资料。</p>
 <p><a href="https://github.com/xewn/care-family-stories/issues/new?template=community.yml">https://github.com/xewn/care-family-stories/issues/new?template=community.yml</a></p>
-<p>代交人把议题编号或链接交回本站，在同一议题查看回复、确认时间。公开议题编号　#________________</p>
-</main></body></html>
+<p>代交人把议题编号或链接交回本站，在同一议题查看回复、确认时间。把返回的编号记在上方交接记录中。</p>
+</main><script>
+const saveButton = document.getElementById("save-local");
+const printButton = document.getElementById("print-local");
+const statusLine = document.getElementById("draft-status");
+saveButton.hidden = printButton.hidden = false;
+printButton.addEventListener("click", () => window.print());
+saveButton.addEventListener("click", () => {
+  const copy = document.documentElement.cloneNode(true);
+  for (const field of document.querySelectorAll("fieldset input, fieldset select")) {
+    const saved = copy.querySelector("#" + field.id);
+    if (field.tagName === "SELECT") {
+      for (const option of saved.options) option.toggleAttribute("selected", option.value === field.value);
+    } else {
+      saved.setAttribute("value", field.value);
+    }
+  }
+  copy.querySelector("#draft-status").textContent = "";
+  copy.querySelector("#save-local").hidden = copy.querySelector("#print-local").hidden = true;
+  const file = new Blob(["<!doctype html>\n", copy.outerHTML], {type:"application/octet-stream"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "员工演示意向单-站内交接.html";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  statusLine.textContent = "请在下载目录找到“员工演示意向单-站内交接.html”，重新打开核对，再私下交给经办同事。";
+});
+</script></body></html>
