@@ -27,6 +27,8 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; base-uri 'none'; form-action 'none'">
 <title>安心照护 · 随身听故事</title>
+<meta name="description" content="免费听两篇普通话故事，随时停止，保存后断网也能听。成都青羊的家庭还可听老年餐的地址和咨询电话。">
+<link rel="canonical" href="https://xewn.github.io/care-family-stories/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203d32;font:1.2rem/1.65 "Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei",sans-serif}
 main{max-width:38rem;margin:auto;padding:1rem}h1{font-size:2.1rem;line-height:1.25;margin:.4rem 0}h2{font-size:1.55rem;margin:.4rem 0}
@@ -77,6 +79,11 @@ audio{display:block;width:100%}[hidden]{display:none!important}.controls{positio
 <p><a href="https://xewn.github.io/care-family-stories/reader.html">打开大字阅读版</a></p>
 <p><a href="https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.2.zip" download>下载 Windows 语音包：选故事、问老年餐</a><br>完整解压后打开“安心陪伴.exe”。点故事可以边听边看全文，点“停止并关麦”就能停。点“我想问老年餐”可读答复。有本机简体中文语音识别时，也可说“哪里可以吃老年餐”。<a href="https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.2">发行说明和备用下载（GitHub）</a></p>
 <p><a href="https://xewn.github.io/care-family-stories/card.html">打印一张扫码听故事卡</a></p>
+<details><summary>把收听网址留给家人</summary>
+<p><a id="family-address" style="overflow-wrap:anywhere" href="https://xewn.github.io/care-family-stories/">https://xewn.github.io/care-family-stories/</a></p>
+<button type="button" id="copy-address" hidden>复制收听网址</button>
+<p id="copy-status" role="status">也可以长按上面的网址，选择复制链接。</p>
+</details>
 </section>
 <details><summary>社区工作人员试用与反馈</summary>
 <p><a href="https://xewn.github.io/care-family-stories/staff-trial.html">用五分钟做一次免费员工演示</a>。一部手机或一台电脑即可开始。</p>
@@ -91,6 +98,25 @@ audio{display:block;width:100%}[hidden]{display:none!important}.controls{positio
 (() => {
   const panel = document.querySelector("#listen-again");
   const button = document.querySelector("#save-calendar");
+  const copy = document.querySelector("#copy-address");
+  const address = document.querySelector("#family-address");
+  const copyStatus = document.querySelector("#copy-status");
+  copy.hidden = typeof navigator.clipboard?.writeText !== "function";
+  if (!copy.hidden) {
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(address.href);
+        copyStatus.textContent = "网址已复制，可以粘贴给家人。";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyStatus.textContent = "网址已选中。电脑可按 Ctrl+C，手机可长按网址复制。";
+      }
+    });
+  }
   function showDate(now) {
     const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7, 12);
     document.querySelector("#listen-date").textContent =
