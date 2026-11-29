@@ -14,7 +14,7 @@
 
 在手机或电脑的“下载”中找到保存的 HTML 文件，选择浏览器打开。文件保存后可以断网使用。若手机预览页没有播放按钮，请在浏览器中打开录音版。
 
-Windows 家庭版 v1.1.4 可边听边看两篇故事。完整解压后打开「安心陪伴.exe」，直接点故事就能听。有本机简体中文语音识别时，可点「说一句」选故事。看清篇名后点「播放《篇名》」开始，点「不播放」取消，也可再点「说一句」重选。想停就点窗口底部的「停止并关麦」，或按 Esc。电脑静音时也可以直接看全文。[下载 v1.1.4](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.4.zip) · [发行说明和备用下载](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.4) · [前一版 v1.1.3](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.3)
+Windows 家庭版 v1.1.8 可边听边看两篇故事。完整解压后打开「安心陪伴.exe」，直接点故事就能听。有本机简体中文语音识别时，可点「说一句」选故事，也可以说「今天就听到这儿吧」或「请停一下」结束。看清篇名后点「播放《篇名》」开始，点「不播放」取消，也可再点「说一句」重选。想停就点窗口底部的「停止并关麦」，或按 Esc。电脑静音时也可以直接看全文。[下载 v1.1.8](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.8.zip) · [发行说明和备用下载](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.8) · [前一版 v1.1.7](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.7)
 
 [Windows v1.1.0](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.1.0/family-speaker-windows-v1.1.0.zip) · [v1.1.0 备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.0.zip)
 
