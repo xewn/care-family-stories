@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>安心照护 · 随身听故事</title>
+    <link>https://xewn.github.io/care-family-stories/</link>
+    <atom:link href="https://xewn.github.io/care-family-stories/family-stories.xml" rel="self" type="application/rss+xml"/>
+    <description>两篇简短的普通话故事，文字和声音均由人工智能生成。选一篇听，也可以在家庭网页上看大字全文。</description>
+    <language>zh-CN</language>
+    <item>
+      <title>小花园</title>
+      <link>https://xewn.github.io/care-family-stories/#garden</link>
+      <description>在小花园里走一走。普通话朗读，文字和声音均由人工智能生成。</description>
+      <guid isPermaLink="false">urn:uuid:333ca6c4-07ba-47d8-a696-e50895f91860</guid>
+      <pubDate>Sun, 29 Nov 2026 14:05:00 GMT</pubDate>
+      <enclosure url="https://xewn.github.io/care-family-stories/family-garden.mp3" length="279126" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>屋檐下的雨</title>
+      <link>https://xewn.github.io/care-family-stories/#rain</link>
+      <description>听雨落在屋檐上，看窗台的薄荷和竹椅上的小猫。普通话朗读，文字和声音均由人工智能生成。</description>
+      <guid isPermaLink="false">urn:uuid:27bab652-56f9-4714-8cf2-acf1807a76e4</guid>
+      <pubDate>Sun, 29 Nov 2026 14:05:00 GMT</pubDate>
+      <enclosure url="https://xewn.github.io/care-family-stories/family-rain.mp3" length="303267" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>
