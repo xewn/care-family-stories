@@ -43,6 +43,14 @@ footer { border-top: 1px solid; padding-top: .55em }
   th, td { padding: .2em .32em }
   tr, footer { break-inside: avoid }
 }
+#receipt { width: min(30rem, calc(100% - 1rem)); max-height: 95vh; padding: 1rem; border: 2px solid #40584c; color: inherit; font: inherit }
+#receipt p { margin: .6em 0 }
+@media print {
+  body.print-receipt main { display: none }
+  #receipt { display: none }
+  body.print-receipt #receipt { display: block; position: static; width: auto; max-height: none; margin: 0; border: 0 }
+  #receipt .screen-only { display: none }
+}
 </style>
 </head>
 <body><main>
@@ -59,6 +67,8 @@ footer { border-top: 1px solid; padding-top: .55em }
 <div id="choices"></div>
 <p><label>这一周用起来怎么样 <select id="difficulty"><option value="">还没选</option><option>没有困难</option><option>找不到或打不开</option><option>听不到声音</option><option>有声音但听不清</option><option>点了停止还有声音</option><option>操作有困难</option><option>其他困难</option><option>不想说</option></select></label></p>
 <p role="status" id="saved"></p>
+<p>七天后，愿意和站员聊聊吗？可以先看回条，再决定是否出示或打印。</p>
+<button type="button" id="preview-receipt">预览我的复听回条</button>
 <button type="button" id="forget">清除这张卡的本机记录</button>
 <div id="confirm" hidden><p id="confirm-text"></p><button type="button" id="cancel">保留记录</button> <button type="button" id="erase">确认清除</button></div>
 </section></div>
@@ -110,6 +120,15 @@ footer { border-top: 1px solid; padding-top: .55em }
 </div>
 <footer>这张卡归您保管，无须交回，也不用写姓名或电话。清除本机记录只会清空当前这张卡。参加了站点试用的家庭，七天后可以凭试点户号口述，也可以跳过问题、拒绝回访，或向站员出示或说出试点户号，要求退出并删除登记。</footer>
 </main>
+<dialog id="receipt" aria-labelledby="receipt-title">
+<h2 id="receipt-title">我的七天复听回条</h2>
+<p id="receipt-kind"></p>
+<p>从第二天到第七天，按勾选记录数天数。同一天既自己想听、又有人带着听，两栏各记一天。</p>
+<ul id="receipt-totals"></ul>
+<p>这张回条只列天数。您可以给站员看看、口述，或自己留着。</p>
+<button type="button" id="close-receipt">收起回条</button>
+<button type="button" id="print-receipt">只打印回条</button>
+</dialog>
 <script>
 (() => {
   // Capture the blank document before it reads any choices on this device.
@@ -246,6 +265,29 @@ footer { border-top: 1px solid; padding-top: .55em }
     showCard(false);
     status(dayNames[byId("day").selectedIndex] + (values.size ? "已在本机保存。" : "已留空。"));
   };
+  byId("preview-receipt").onclick = () => {
+    const days = dayNames.slice(1).map((_, index) => read("day" + (index + 1)).split(",").filter(Boolean));
+    const count = test => days.filter(test).length;
+    const rows = [
+      ["自己想听", count(values => values.some(value => value.startsWith("self-")))],
+      ["其中用站点试用音箱自己想听", count(values => values.includes("self-trial"))],
+      ["别人带着听", count(values => values.some(value => value.startsWith("with-")))],
+      ["当天没听", count(values => values.includes("day-none"))],
+      ["记不清", count(values => values.includes("day-uncertain"))],
+      ["留空", count(values => values.length === 0)]
+    ];
+    byId("receipt-kind").textContent = byId("kind").selectedOptions[0].textContent;
+    byId("receipt-totals").replaceChildren(...rows.map(([label, total]) => {
+      const item = document.createElement("li");
+      item.textContent = label + "：" + total + " 天";
+      return item;
+    }));
+    byId("receipt").showModal();
+  };
+  byId("close-receipt").onclick = () => byId("receipt").close();
+  window.addEventListener("beforeprint", () => document.body.classList.toggle("print-receipt", byId("receipt").open));
+  window.addEventListener("afterprint", () => document.body.classList.remove("print-receipt"));
+  byId("print-receipt").onclick = () => window.print();
   byId("forget").onclick = () => {
     byId("confirm-text").textContent = "清除这台设备上「" + byId("kind").selectedOptions[0].textContent + "」的七天记录？";
     byId("confirm").hidden = false;
