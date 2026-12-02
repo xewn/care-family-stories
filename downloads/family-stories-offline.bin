@@ -27,7 +27,7 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; base-uri 'none'; form-action 'none'">
 <title>安心照护 · 随身听故事</title>
-<meta name="description" content="免费听两篇普通话故事，随时停止，保存后断网也能听。成都青羊的家庭还可听老年餐的地址和咨询电话。">
+<meta name="description" content="免费听两篇普通话故事，随时停止，保存后断网也能听。成都青羊和天府新区永兴街道的家庭还可按地区听助餐地址与电话。">
 <link rel="canonical" href="https://xewn.github.io/care-family-stories/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203d32;font:1.2rem/1.65 "Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei",sans-serif}

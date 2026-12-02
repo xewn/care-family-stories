@@ -1,16 +1,18 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-v3lbxeqsWJuJgRdSD71CHmAATbocYUaUvE+8ZjfbiVs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-At5vvsGt26/5dGjXHuOPuq0Hi3GNcOkF/P0ycrVUfqg='; base-uri 'none'; form-action 'none'">
 <title>当班人的半小时试听提醒</title><style>*{box-sizing:border-box}body{margin:auto;max-width:36rem;padding:1.25rem;background:#f8f6ef;color:#203d32;font:1.15rem/1.6 'Microsoft YaHei',sans-serif}h1{font-size:1.75rem;line-height:1.2}label{display:block;font-weight:bold;margin-top:1rem}select,input,button{font:inherit;max-width:100%;min-height:44px;padding:.35rem}button{display:block;background:#21513a;color:white;border:0;border-radius:.3rem;padding:.5rem 1rem;margin:1rem 0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #96520c}#period{white-space:pre-line}small{font-size:.95rem}</style></head><body><main>
 <h1>当班人的半小时试听提醒</h1><p>本站确定时间后，把这场试听存进自己的日历。日期按北京时间填写。</p>
 <label for="kind">本次场次</label><select id="kind" required><option value="">请选择</option><option value="family">有家庭参加的试听</option><option value="staff">仅员工交班演练</option></select>
 <label for="start">开始时间（北京时间）</label><input id="start" type="datetime-local" required>
+<label for="venue">已确认的集合地点（选填）</label><input id="venue" type="text" maxlength="120" placeholder="站点名称、楼层或房间" autocomplete="off">
 <p id="period" aria-live="polite"></p><button type="button" id="save">下载到岗提醒（.ics）</button><p id="status" role="status"></p>
 <p>点开下载的文件，选日历并确认添加。日程含提前 10 分钟的提醒，请在日历中核对提醒时间。若手机未提供打开方式，可在日历的导入功能中选择该文件，或照上方时间手动添加。改期时请在日历中修改原日程。</p>
-<small>日期与场次只在当前设备上生成。站员另按本站的交班方式通知同事。</small><noscript><p>请在手机日历新建半小时日程，选择提前 10 分钟提醒。</p></noscript></main>
+<small>日历文件在当前设备上生成。更换地点时请在日历里修改原日程。站员另按本站的交班方式通知同事。</small><noscript><p>请在手机日历新建半小时日程，选择提前 10 分钟提醒。</p></noscript></main>
 <script>
 const kind = document.getElementById('kind');
 const time = document.getElementById('start');
+const venue = document.getElementById('venue');
 const period = document.getElementById('period');
 const status = document.getElementById('status');
 const minute = 60000;
@@ -32,17 +34,37 @@ function preview() {
 time.addEventListener('input', preview);
 kind.addEventListener('change', preview);
 function stamp(date) { return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z'); }
+function calendarText(value) {
+  return value.replace(/[\\;,]/g, '\\$&').replace(/\r\n|\r|\n/g, '\\n');
+}
+const encoder = new TextEncoder();
+function foldLine(line) {
+  let result = '', width = 0;
+  for (const character of line) {
+    const size = encoder.encode(character).length;
+    if (width + size > 75) {
+      result += '\r\n ';
+      width = 1;
+    }
+    result += character;
+    width += size;
+  }
+  return result;
+}
 document.getElementById('save').addEventListener('click', () => {
   const slot = preview();
   if (!kind.value) { status.textContent = '请选择这次是家庭试听还是员工演练。'; kind.focus(); return; }
   if (!slot) { status.textContent = '请选择尚未开始的北京时间。'; time.focus(); return; }
   const title = kind.value === 'family' ? '本站家庭半小时试听' : '本站员工半小时演练';
+  const place = venue.value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '').trim().normalize('NFC');
+  const placeId = place ? '-' + Array.from(encoder.encode(place), byte => byte.toString(16).padStart(2, '0')).join('') : '';
   const event = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Care Family Stories//Station Duty//ZH',
-    'BEGIN:VEVENT', `UID:duty-${kind.value}-${stamp(slot.start)}@xewn.github.io`, `DTSTAMP:${stamp(new Date())}`,
+    'BEGIN:VEVENT', `UID:duty-${kind.value}-${stamp(slot.start)}${placeId}@xewn.github.io`, `DTSTAMP:${stamp(new Date())}`,
     `DTSTART:${stamp(slot.start)}`, `DTEND:${stamp(slot.end)}`, `SUMMARY:${title}`, 'CLASS:PRIVATE',
+    ...(place ? [`LOCATION:${calendarText(place)}`] : []),
     'DESCRIPTION:请到岗准备播放设备和纸笔。', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT10M',
     `DESCRIPTION:${title}即将开始，请到岗。`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''];
-  const url = URL.createObjectURL(new Blob([event.join('\r\n')], {type:'text/calendar;charset=utf-8'}));
+  const url = URL.createObjectURL(new Blob([event.map(foldLine).join('\r\n')], {type:'text/calendar;charset=utf-8'}));
   const link = document.createElement('a');
   link.href = url;
   link.download = `${title}-${time.value.replace('T','-').replace(':','')}.ics`;

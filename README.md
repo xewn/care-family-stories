@@ -2,9 +2,9 @@
 
 可以免费听三篇普通话故事《小花园》《屋檐下的雨》和《布袋上的月亮》。文字和录音均由人工智能生成。无需账号，点篇名就能听，也可逐篇下载录音，或用播客播放器订阅。
 
-**社区工作人员可以先在本站安排半小时免费试听。** 一部能出声的手机就能练习播放、停止和交班。请把试听建议交给值班负责人，由负责人确认时段和场地。建议可以直接下载，无需 GitHub 账号。[下载给值班负责人的试听建议](https://xewn.github.io/care-family-stories/staff-trial.html#rehearsal-calendar)
+**社区站点可免账号自办半小时试听。** 值班负责人先确认场地、时间、当班和替班岗位。员工可先用手机练习播放和停止。给家庭试听时，借用能出声的音箱，让老人自己选故事、调音、停止。现场可打开计数页，记下声音来自音箱还是手机、是谁停止了播放。[员工演练与试听建议](https://xewn.github.io/care-family-stories/staff-trial.html#rehearsal-calendar) · [下载首访包，断网使用](https://xewn.github.io/care-family-stories/downloads/station-first-visit.zip) · [首场家庭选择计数页](https://xewn.github.io/care-family-stories/first-session-tally.html)
 
-- 成都青羊的家庭可以听地址和咨询电话，点号码打开拨号界面，也可以打印一张纸带走。[助餐查询纸条](https://xewn.github.io/care-family-stories/chengdu-meals.html) · [保存一页 A4 打印版（PDF）](https://xewn.github.io/care-family-stories/chengdu-meals.pdf)
+- 成都青羊和天府新区永兴街道的家庭可以按地区听助餐录音。永兴的就餐预约和惠民卡办理分别列出地点和电话，出发前请向点位确认当天安排。可点号码拨号，或带走一张大字纸卡。[助餐查询与两地录音](https://xewn.github.io/care-family-stories/chengdu-meals.html) · [一页 A4 打印版（PDF）](https://xewn.github.io/care-family-stories/chengdu-meals.pdf)
 - [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
 - [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
 - 想断网听，在家庭首页点「保存三篇故事，断网也能听」。三篇的录音、文字和大按钮会一起保存。听到一半，可以点篇名暂停，再点一次从原处继续。点「停止播放」会回到开头。[打开家庭首页](https://xewn.github.io/care-family-stories/) · [下载首发录音版](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/family-stories.html)
@@ -14,7 +14,7 @@
 
 在手机或电脑的“下载”中找到保存的 HTML 文件，选择浏览器打开。文件保存后可以断网使用。若手机预览页没有播放按钮，请在浏览器中打开录音版。
 
-Windows 家庭版 v1.1.8 可边听边看两篇故事。完整解压后打开「安心陪伴.exe」，直接点故事就能听。有本机简体中文语音识别时，可点「说一句」选故事，也可以说「今天就听到这儿吧」或「请停一下」结束。看清篇名后点「播放《篇名》」开始，点「不播放」取消，也可再点「说一句」重选。想停就点窗口底部的「停止并关麦」，或按 Esc。电脑静音时也可以直接看全文。[下载 v1.1.8](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.8.zip) · [发行说明和备用下载](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.8) · [前一版 v1.1.7](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.7)
+Windows 家庭版 v1.1.10 提供三篇普通话故事。完整解压，打开「安心陪伴.exe」，点篇名就能听。有本机简体中文语音识别时，也可点「说一句」报篇名，核对后点「播放」。想结束时点「停止并关麦」或按 Esc。若想用声音停止，先在播放时点「仅本篇开麦听‘请停一下’」，再说「请停一下」。[下载 Windows 三篇故事包 v1.1.10](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.10.zip) · [发行说明和备用下载](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.10)
 
 [Windows v1.1.0](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.1.0/family-speaker-windows-v1.1.0.zip) · [v1.1.0 备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.0.zip)
 
