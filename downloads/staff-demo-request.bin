@@ -8,25 +8,56 @@ label{display:block;margin:.65rem 0}input,select,button{box-sizing:border-box;ma
 </style></head><body><main>
 <h1>半小时员工演示意向单</h1>
 <p>本站想和项目人员商量一次半小时员工演示。经站方同意，可将本单保存到手机、打印或转给同事。保存和转交后，还需由经办人选以下一种方式提交。</p>
-<h2>站内交接记录</h2>
+<div class="screen" id="routes" hidden><p>请选择经办同事可以使用的方式。</p>
+<button type="button" id="private-choice" aria-controls="private-route">接入试点网，私下代交</button>
+<button type="button" id="public-choice" aria-controls="public-route">使用 GitHub，公开代交</button></div>
+<section id="private-route"><h2>站内交接记录</h2>
 <p>只填机构公开资料。点“保存已填意向单”后，可从下载目录重新打开、补记或交给经办同事。请在关闭前保存。填写、保存、打印都只留在本机，项目方要等经办人实际提交后才会收到。</p>
 <fieldset><legend>希望商量半小时员工演示</legend>
 <label>机构公开名称<input id="org" maxlength="96" autocomplete="off"></label>
-<label>机构公开电话或公用邮箱（选填）<input id="channel" maxlength="128" autocomplete="off"></label>
+<label>机构公开电话或公用邮箱（试点网私下代交时必填；请勿填入公开议题）<input id="channel" maxlength="128" autocomplete="off"></label>
 <label>希望回访的时段（北京时间）<select id="slot"><option>无偏好</option><option>工作日上午</option><option>工作日下午</option><option>周末上午</option><option>周末下午</option></select></label>
 <label>交接进度<select id="stage"><option>待交同事</option><option>已交同事，等回执</option><option>已取回试点网收件序号</option><option>已取回公开议题编号</option></select></label>
 <label>返回的收件序号或议题编号（收到后再填）<input id="receipt" maxlength="32" autocomplete="off"></label>
 </fieldset>
+<p id="missing" role="status"></p>
 <div class="screen"><button type="button" id="save-local" hidden>保存已填意向单</button><button type="button" id="print-local" hidden>打印意向单</button>
 <p id="draft-status" role="status"></p></div>
 <h2>同事能接入试点网：免账号私下登记</h2>
 <ol><li>在已接入试点网的设备上，<a href="https://care-device.hedou.top/station-interest/?purpose=staff-demo" rel="noreferrer">打开半小时员工演示登记表</a>。表内已选好“希望约半小时员工演示”。拿到纸单的同事也可从站点工具下载页进入“站点试点意向”，再选择这一项。</li><li>填写机构公开名称、机构公开电话或公用邮箱。可选希望回访的时段，由经办人核对并勾选联系意愿后提交。</li><li>把确认页的收件序号交回本站。首次收件时请私下保管撤回码，可凭码修改或撤回待交接意向。运营将通过机构公示渠道核实，双方确认时段后才算约好。</li></ol>
 
-<h2>在试点网外：请愿意公开登记的同事代交</h2>
+</section><section id="public-route"><h2>在试点网外：请愿意公开登记的同事代交</h2>
 <p>经站方同意，请有 GitHub 账号的同事联网打开以下公开登记表，登录后选择“希望在本议题商量半小时员工演示”，确认愿意公开再提交。昵称、所选事项和回复均公开。请勿发布本单、站名、人名、电话、地址、撤回码或家庭资料。</p>
-<p><a href="https://github.com/xewn/care-family-stories/issues/new?template=community.yml">https://github.com/xewn/care-family-stories/issues/new?template=community.yml</a></p>
-<p>代交人把议题编号或链接交回本站，在同一议题查看回复、确认时间。把返回的编号记在上方交接记录中。</p>
+<p id="public-request">本站希望与项目人员商量一次半小时员工演示。经站方同意，请代交同事打开下方登记表，登录自己的 GitHub 账号，选择“希望在本议题商量半小时员工演示”，勾选同意公开后提交。请把议题链接交回本站，方便查看回复和确认时间。</p>
+<p><a id="public-link" rel="noreferrer" href="https://github.com/xewn/care-family-stories/issues/new?template=community.yml">https://github.com/xewn/care-family-stories/issues/new?template=community.yml</a></p>
+<div class="screen"><button type="button" id="save-public" hidden>下载给同事的公开代交说明</button><p id="public-status" role="status"></p></div></section>
 </main><script>
+const byId = id => document.getElementById(id);
+function chooseRoute(privateMode) {
+  byId("private-route").hidden = !privateMode;
+  byId("public-route").hidden = privateMode;
+  byId("private-choice").setAttribute("aria-pressed", String(privateMode));
+  byId("public-choice").setAttribute("aria-pressed", String(!privateMode));
+}
+byId("routes").hidden = false;
+byId("private-choice").onclick = () => chooseRoute(true);
+byId("public-choice").onclick = () => chooseRoute(false);
+chooseRoute(true);
+function updateMissing() {
+  const missing = [];
+  if (!byId("org").value.trim()) missing.push("机构公开名称");
+  if (!byId("channel").value.trim()) missing.push("机构公开电话或公用邮箱");
+  byId("missing").textContent = missing.length ? "私下提交前待补：" + missing.join("、") + "。现在可以先保存草稿。" : "两项机构资料均已填写。请经办人在试点网核对并提交。";
+}
+byId("private-route").addEventListener("input", updateMissing);
+updateMissing();
+byId("save-public").hidden = false;
+byId("save-public").onclick = () => {
+  const text = byId("public-request").textContent + "\n\n" + byId("public-link").href + "\n";
+  const file = new Blob(["\uFEFF", text], {type:"text/plain;charset=utf-8"});
+  downloadFile(file, "半小时员工演示-公开代交说明.txt");
+  byId("public-status").textContent = "请把下载的说明交给代交同事。对方提交后，再取回议题链接。";
+};
 const saveButton = document.getElementById("save-local");
 const printButton = document.getElementById("print-local");
 const statusLine = document.getElementById("draft-status");
@@ -45,11 +76,14 @@ saveButton.addEventListener("click", () => {
   copy.querySelector("#draft-status").textContent = "";
   copy.querySelector("#save-local").hidden = copy.querySelector("#print-local").hidden = true;
   const file = new Blob(["<!doctype html>\n", copy.outerHTML], {type:"application/octet-stream"});
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(file);
-  link.download = "员工演示意向单-站内交接.html";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  downloadFile(file, "员工演示意向单-站内交接.html");
   statusLine.textContent = "请在下载目录找到“员工演示意向单-站内交接.html”，重新打开核对，再私下交给经办同事。";
 });
+function downloadFile(file, name) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
 </script></body></html>
