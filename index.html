@@ -55,6 +55,17 @@ main { container-type: inline-size; }
 <body><main>
 <h1>随身听故事</h1>
 <div hidden><button id="resume-bookmark"></button> <button id="clear-bookmark">清除记住的位置</button></div><nav class="story-choice" aria-label="选一篇听"><a href="#garden">听《小花园》</a><a href="#rain">听《屋檐下的雨》</a><a href="#bag">听《布袋上的月亮》</a></nav>
+<div class="controls" hidden>
+  <p id="status" role="status" tabindex="-1">点上面的篇名就能听。想停时点「停止播放」。</p>
+  <button id="stop" aria-keyshortcuts="Escape" disabled>停止播放（Esc）</button>
+  <details id="volume-panel"><summary>调音量</summary>
+  <label hidden>故事音量 <input id="story-volume" type="range" min="0" max="100" step="5" value="100"></label>
+  <p>手机也可在播放时按机身音量键，调节媒体音量。</p></details>
+  <div id="after-story" role="group" aria-label="故事播完后的选择" tabindex="-1" hidden>
+    <button id="finish">今天听到这里</button><button id="next">接着听另一篇</button>
+  </div>
+</div>
+
 <p>上面三篇故事的文字与录音由人工智能生成。</p><p><a href="speaker-field.html#first-connection">第一次接音箱？连接后试听两声</a></p><p><a href="human-reading.html">听真人朗读：《奶奶的香蕉》节选</a>（约 42 秒）</p>
 <p id="save"><a href="downloads/family-three-stories-volume-20261203.bin" download="三篇随身听故事.html">保存三篇故事，断网也能听</a></p>
 <details id="speaker-files"><summary>把故事存到家里的音箱</summary>
@@ -71,16 +82,6 @@ main { container-type: inline-size; }
 <p>安卓手机打开 Chrome 的「下载内容」。Windows 电脑打开 Edge，按 Ctrl + J。找到「三篇随身听故事.html」，点开就能听。</p>
 <p><a href="https://xewn.github.io/care-family-stories/offline-help.html">查看大字版和录音版的保存步骤</a></p>
 </details>
-<div class="controls" hidden>
-  <p id="status" role="status" tabindex="-1">选一篇故事，点「播放」。</p>
-  <button id="stop" aria-keyshortcuts="Escape" disabled>停止播放（Esc）</button>
-  <details id="volume-panel"><summary>调音量</summary>
-  <label hidden>故事音量 <input id="story-volume" type="range" min="0" max="100" step="5" value="100"></label>
-  <p>手机也可在播放时按机身音量键，调节媒体音量。</p></details>
-  <div id="after-story" role="group" aria-label="故事播完后的选择" tabindex="-1" hidden>
-    <button id="finish">今天听到这里</button><button id="next">接着听另一篇</button>
-  </div>
-</div>
 <section id="garden">
 <h2>小花园</h2>
 <button data-play hidden>播放《小花园》</button><p><a href="local-reader.html#garden">听不清？用本机中文声音读这篇</a></p>
@@ -156,7 +157,7 @@ main { container-type: inline-size; }
       if (section.querySelector("audio").paused) play.click();
       if (location.hash !== link.hash) location.hash = link.hash;
       else section.scrollIntoView();
-      play.focus({preventScroll: true});
+      (event.detail === 0 ? document.querySelector("#stop") : play).focus({preventScroll: true});
     });
   });
   const panel = document.querySelector("#listen-again");

@@ -48,6 +48,8 @@ label{display:block;margin:.65rem 0}input,select,button{box-sizing:border-box;ma
 </fieldset>
 <p id="missing" role="status"></p>
 <div class="screen"><button type="button" id="save-local" hidden>保存已填意向单</button><button type="button" id="print-local" hidden>打印给试点同事的私下交接单</button>
+<button type="button" id="save-private-text" hidden>下载给试点同事的私下交接文字（TXT）</button>
+<p>手机无法打开已填网页时，可把文字版单独交给站方授权的经办人，用手机自带的文字查看器打开。</p>
 <p id="draft-status" role="status"></p></div>
 <h2>同事能接入试点网：免账号私下登记</h2>
 <ol><li>在已接入试点网的设备上，<a href="https://care-device.hedou.top/station-interest/?purpose=staff-demo" rel="noreferrer">打开半小时员工演示登记表</a>。表内已选好“希望约半小时员工演示”。拿到纸单的同事也可从站点工具下载页进入“站点试点意向”，再选择这一项。</li><li>填写机构公开名称、机构公开电话或公用邮箱。可选希望回访的时段，由经办人核对并勾选联系意愿后提交。</li><li>把收件序号交回本站，私下保管首次回执上的撤回码。运营通过机构公示渠道核实后，经办人可回到原登记入口，凭码查询提议的半小时时段（北京时间）。合适就在截止前点“确认这个半小时时段”；不合适可修改回访偏好，等运营重新提议。确认后如需取消，也可凭原码撤回。</li></ol>
@@ -97,6 +99,30 @@ byId("save-public").onclick = () => {
   const file = new Blob(["\uFEFF", text], {type:"text/plain;charset=utf-8"});
   downloadFile(file, "半小时员工演示-公开代交说明.txt");
   byId("public-status").textContent = "请把下载的说明交给代交同事。对方提交后，再取回议题链接。";
+};
+const privateText = byId("save-private-text");
+privateText.hidden = false;
+privateText.onclick = () => {
+  const org = byId("org").value.trim();
+  const channel = byId("channel").value.trim();
+  if (!org || !channel) {
+    byId("draft-status").textContent = "请先补齐机构公开名称和机构公开电话或公用邮箱，再下载交给经办人的文字。";
+    byId(org ? "channel" : "org").focus();
+    return;
+  }
+  const text = [
+    "半小时员工演示 · 给试点经办人的私下交接单", "待经办人核对并提交", "",
+    "机构公开名称：" + org, "机构公开电话或公用邮箱：" + channel,
+    "希望回访的时段（北京时间）：" + byId("slot").value, "",
+    "1. 请先与站方核对以上资料和联系意愿。站方已收到收件序号时，请先查原回执。",
+    "2. 在试点网打开以下员工演示登记表，照单填写。经站方同意后勾选联系意愿并提交。",
+    "https://care-device.hedou.top/station-interest/?purpose=staff-demo", "",
+    "3. 页面显示收件序号后，私下把序号和仅首次显示的撤回码交回站方保管。请勿把撤回码填进交班记录。",
+    "4. 请站方从原入口凭码查询提议时段，合适时再确认。没有回执时先找经办人核对。",
+    "本单仅供私下交接。请勿贴入公开议题。"
+  ].join("\r\n");
+  downloadFile(new Blob(["\uFEFF", text], {type:"text/plain;charset=utf-8"}), "员工演示-给试点经办人的私下交接单.txt");
+  byId("draft-status").textContent = "文字版已生成。请私下交给经办人，提交后向对方取回收件序号和撤回码。";
 };
 const saveButton = document.getElementById("save-local");
 const printButton = document.getElementById("print-local");
