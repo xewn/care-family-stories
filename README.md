@@ -2,7 +2,7 @@
 
 可以免费听三篇普通话故事《小花园》《屋檐下的雨》和《布袋上的月亮》。文字和录音均由人工智能生成。无需账号，点篇名就能听，也可逐篇下载录音，或用播客播放器订阅。
 
-**社区站点可免账号自办半小时试听。** 值班负责人先确认场地、时间、当班和替班岗位。员工可先用手机练习播放和停止。给家庭试听时，借用能出声的音箱，让老人自己选故事、调音、停止。现场可打开计数页，记下声音来自音箱还是手机、是谁停止了播放。[员工演练与试听建议](https://xewn.github.io/care-family-stories/staff-trial.html#rehearsal-calendar) · [下载首访包，断网使用](https://xewn.github.io/care-family-stories/downloads/station-first-visit.zip) · [首场家庭选择计数页](https://xewn.github.io/care-family-stories/first-session-tally.html)
+**社区站点可免账号自办半小时试听。** 想请项目人员参加，可[打开员工演示意向单](https://xewn.github.io/care-family-stories/staff-demo-request.html)，打印后交给能接入试点网的同事私下代交。自行练习无需预约。 值班负责人先确认场地、时间、当班和替班岗位。员工可先用手机练习播放和停止。给家庭试听时，借用能出声的音箱，让老人自己选故事、调音、停止。现场可打开计数页，记下声音来自音箱还是手机、是谁停止了播放。[员工演练与试听建议](https://xewn.github.io/care-family-stories/staff-trial.html#rehearsal-calendar) · [下载首访包，断网使用](https://xewn.github.io/care-family-stories/downloads/station-first-visit.zip) · [首场家庭选择计数页](https://xewn.github.io/care-family-stories/first-session-tally.html)
 
 - 成都青羊和天府新区永兴街道的家庭可以按地区听助餐录音。永兴的就餐预约和惠民卡办理分别列出地点和电话，出发前请向点位确认当天安排。可点号码拨号，或带走一张大字纸卡。[助餐查询与两地录音](https://xewn.github.io/care-family-stories/chengdu-meals.html) · [一页 A4 打印版（PDF）](https://xewn.github.io/care-family-stories/chengdu-meals.pdf)
 - 温江家庭可打印查询卡，抄下当餐答复。还在等消息时，记好原咨询号、取答柜台和约定时间。[打开温江当餐助餐查询卡](https://xewn.github.io/care-family-stories/wenjiang-meals.html)
