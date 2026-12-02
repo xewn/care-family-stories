@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>我的一周故事卡</title>
 <style>
@@ -17,6 +18,14 @@ th:first-child { width: 12% }
 th:last-child { width: 18% }
 td span { display: inline-block; margin-right: .3em }
 footer { border-top: 1px solid; padding-top: .55em }
+.screen-only fieldset { margin: .5em 0; padding: .5em; min-width: 0; border: 1px solid #789183 }
+.screen-only label { display: inline-flex; align-items: center; min-height: 44px; gap: .3em; padding-right: .6em }
+.screen-only select, .screen-only input { max-width: 100%; font: inherit }
+.screen-only select, .screen-only input[type="date"] { min-height: 44px }
+.screen-only input[type="checkbox"] { width: 1.1em; height: 1.1em }
+#start-diary { background: #23583d; color: white }
+[hidden] { display: none !important }
+@media screen { body.filling .paper-card { display: none } }
 @media screen and (max-width: 38rem) {
   table, tbody, tr, td, tbody th { display: block }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -30,7 +39,7 @@ footer { border-top: 1px solid; padding-top: .55em }
   body { max-width: none; margin: 0; padding: 0; color: black; font-size: 13pt; line-height: 1.35 }
   h1 { font-size: 22pt; margin: 0 0 .2em }
   p { margin: .4em 0 }
-  button { display: none }
+  button, .screen-only { display: none }
   th, td { padding: .28em .32em }
   tr, footer { break-inside: avoid }
 }
@@ -38,8 +47,24 @@ footer { border-top: 1px solid; padding-top: .55em }
 </head>
 <body><main>
 <h1>我的一周故事卡</h1>
+<div class="screen-only" id="digital" hidden>
+<p>用自己的手机记，下次用同一浏览器打开就能接着填。勾选只存在这台设备。用公用设备时，可以打印空白卡。</p>
+<button id="start-diary" type="button" aria-expanded="false" aria-controls="diary">在本机记一周</button>
+<p><a id="offline-copy" hidden download="我的一周故事卡.html">下载空白卡，离线填写</a>。想离线记，请一直从下载列表打开同一个文件。网页与下载文件分别保存。</p>
+<section id="diary" aria-label="我的本机记录" hidden>
+<p><label>记在哪张卡 <select id="kind"><option value="home">家庭听故事</option><option value="loan">站点安排的音箱周</option></select></label></p>
+<p><label id="date-label" for="first-day">第一次听故事是哪天</label> <input type="date" id="first-day"></p>
+<p><label>想记哪一天 <select id="day"></select></label></p>
+<p>自己想听，请人帮忙开也算。按声音实际从哪里传出来选，可以选几项。</p>
+<div id="choices"></div>
+<p><label>这一周用起来怎么样 <select id="difficulty"><option value="">还没选</option><option>没有困难</option><option>找不到或打不开</option><option>听不到声音</option><option>操作有困难</option><option>其他困难</option><option>不想说</option></select></label></p>
+<p role="status" id="saved"></p>
+<button type="button" id="forget">清除这张卡的本机记录</button>
+<div id="confirm" hidden><p id="confirm-text"></p><button type="button" id="cancel">保留记录</button> <button type="button" id="erase">确认清除</button></div>
+</section></div>
 <button type="button" onclick="window.print()">打印一张空白卡</button>
-<p>试点户号 __________（有户号才填）。愿意记录时，打印后用笔圈选。</p>
+<div class="paper-card">
+<p>试点户号 __________（有户号才填）。纸卡打印后用笔圈选。用自家音箱时，可在「其他」旁写「自家音箱」。</p>
 <p><strong>这张卡记哪七天？</strong> 请选一项，填这张卡的第一天。</p>
 <p>□ 家庭听故事。从第一次实际听到故事那天算起：____ 月 ____ 日。<br>
 □ 站点安排的音箱周。从本站为我安排的音箱周第一天算起：____ 月 ____ 日。</p>
@@ -82,4 +107,169 @@ footer { border-top: 1px solid; padding-top: .55em }
 没有困难　／　找不到或打不开　／　听不到声音<br>
 操作有困难　／　其他困难　／　不想说</p>
 <footer>这张卡归您保管，无须交回，也不用写姓名或电话。参加了站点试用的家庭，七天后可以凭试点户号口述，也可以跳过问题、拒绝回访，或凭户号退出并删除登记。</footer>
-</main></body></html>
+</div></main>
+<script>
+(() => {
+  // Capture the blank document before it reads any choices on this device.
+  const blankPage = "<!doctype html>\n" + document.documentElement.outerHTML;
+  const byId = id => document.getElementById(id);
+  const dayNames = ["第一天","第二天","第三天","第四天","第五天","第六天","第七天"];
+  const devices = [
+    ["trial", "站点试用音箱"], ["own", "自家已有的音箱"], ["phone", "手机或电脑"],
+    ["other", "其他"], ["unknown", "不确定"]
+  ];
+  const groups = [
+    ["self", "自己想听", devices], ["with", "别人带着听", devices],
+    ["day", "当天没听或记不清", [["none","没听"], ["uncertain","记不清"]]]
+  ];
+  const prefix = "care-family-week-card-v1:";
+  const fields = ["start", "difficulty", ...dayNames.map((_, i) => "day" + i)];
+  const memory = new Map();
+  let storage;
+  try { storage = window.localStorage; } catch { /* This browser can still show the card. */ }
+  function key(field) { return prefix + byId("kind").value + ":" + field; }
+  function read(field) {
+    if (storage) {
+      try {
+        const value = storage.getItem(key(field)) || "";
+        memory.set(key(field), value);
+        return value;
+      } catch { storage = null; }
+    }
+    return memory.get(key(field)) || "";
+  }
+  function write(field, value) {
+    memory.set(key(field), value);
+    if (!storage) return;
+    try {
+      if (value) storage.setItem(key(field), value);
+      else storage.removeItem(key(field));
+    } catch { storage = null; }
+  }
+  function status(message) {
+    byId("saved").textContent = storage ? message : "此浏览器无法保存记录。当前页可填写，关闭前请把想留的答案记在纸上。";
+  }
+  function dayDates() {
+    const value = byId("first-day").value;
+    return dayNames.map((_, index) => {
+      if (!value) return null;
+      const date = new Date(value + "T12:00:00");
+      date.setDate(date.getDate() + index);
+      return date;
+    });
+  }
+  function showDay() {
+    const chosen = new Set(read("day" + byId("day").value).split(","));
+    for (const input of byId("choices").querySelectorAll("input")) input.checked = chosen.has(input.value);
+  }
+  function showCard(selectToday) {
+    byId("date-label").textContent = byId("kind").value === "loan" ? "站点为我安排的音箱周第一天" : "第一次听故事是哪天";
+    byId("first-day").value = read("start");
+    byId("difficulty").value = read("difficulty");
+    const dates = dayDates();
+    const previousDay = byId("day").selectedIndex;
+    const today = new Date().toDateString();
+    byId("day").replaceChildren(...dayNames.map((name, i) => {
+      const date = dates[i];
+      const mark = read("day" + i) ? "（已记）" : "";
+      return new Option(name + (date ? ` ${date.getMonth()+1}月${date.getDate()}日` : "") + mark, String(i));
+    }));
+    byId("day").selectedIndex = Math.max(0, selectToday ? dates.findIndex(date => date && date.toDateString() === today) : previousDay);
+    showDay();
+  }
+  for (const [group, title, options] of groups) {
+    const fieldset = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = title;
+    fieldset.append(legend);
+    for (const [value, text] of options) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = group + "-" + value;
+      label.append(input, text);
+      fieldset.append(label);
+    }
+    byId("choices").append(fieldset);
+  }
+  byId("digital").hidden = false;
+  const copy = byId("offline-copy");
+  copy.href = URL.createObjectURL(new Blob([blankPage], {type: "text/html;charset=utf-8"}));
+  copy.hidden = false;
+  byId("start-diary").onclick = () => {
+    const open = byId("diary").hidden;
+    byId("diary").hidden = !open;
+    byId("confirm").hidden = true;
+    document.body.classList.toggle("filling", open);
+    byId("start-diary").textContent = open ? "收起本机记录" : "在本机记一周";
+    byId("start-diary").setAttribute("aria-expanded", String(open));
+    if (!open) return;
+    showCard(true);
+    byId("kind").focus();
+    status("每次勾选自动保存在本机。");
+  };
+  byId("day").onchange = showDay;
+  byId("kind").onchange = () => {
+    byId("confirm").hidden = true;
+    showCard(true);
+    status("已打开所选的卡。");
+  };
+  byId("first-day").onchange = () => {
+    const next = byId("first-day").value;
+    if (read("start") && next !== read("start") && dayNames.some((_, i) => read("day" + i))) {
+      if (!window.confirm("这张卡已经有记录。更改第一天会把已填的记录移到新的日期。继续更改？")) {
+        showCard(false);
+        return;
+      }
+    }
+    write("start", next);
+    showCard(false);
+    status("已记下第一天。");
+  };
+  byId("difficulty").onchange = () => {
+    write("difficulty", byId("difficulty").value);
+    status("已在本机记下这一项。");
+  };
+  byId("choices").onchange = event => {
+    const current = event.target;
+    const field = "day" + byId("day").value;
+    const values = new Set(read(field).split(",").filter(Boolean));
+    if (current.checked) {
+      for (const prior of values) {
+        if (current.value.startsWith("day-") || prior.startsWith("day-")) values.delete(prior);
+      }
+      values.add(current.value);
+    } else values.delete(current.value);
+    write(field, Array.from(values).join(","));
+    showCard(false);
+    status(dayNames[byId("day").selectedIndex] + (values.size ? "已在本机保存。" : "已留空。"));
+  };
+  byId("forget").onclick = () => {
+    byId("confirm-text").textContent = "清除这台设备上「" + byId("kind").selectedOptions[0].textContent + "」的七天记录？";
+    byId("confirm").hidden = false;
+    byId("cancel").focus();
+  };
+  byId("cancel").onclick = () => {
+    byId("confirm").hidden = true;
+    byId("forget").focus();
+  };
+  byId("erase").onclick = () => {
+    try {
+      for (const field of fields) {
+        window.localStorage.removeItem(key(field));
+        memory.delete(key(field));
+      }
+      status("这张卡的本机记录已清除。");
+    } catch {
+      for (const field of fields) memory.delete(key(field));
+      byId("saved").textContent = "本页已清空。浏览器未能核实已保存的内容是否删除，可在浏览器设置中清除此网站的数据。";
+    }
+    byId("confirm").hidden = true;
+    showCard(true);
+    byId("forget").focus();
+  };
+  window.addEventListener("storage", event => {
+    if (!byId("diary").hidden && (!event.key || event.key.startsWith(key("")))) showCard(false);
+  });
+})();
+</script></body></html>
