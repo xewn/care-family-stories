@@ -8,7 +8,7 @@
 - 温江家庭可打印查询卡，抄下当餐答复。还在等消息时，记好原咨询号、取答柜台和约定时间。[打开温江当餐助餐查询卡](https://xewn.github.io/care-family-stories/wenjiang-meals.html)
 - [打开故事，直接试听](https://xewn.github.io/care-family-stories/)
 - [打开或打印 A4 扫码听故事卡](https://xewn.github.io/care-family-stories/card.html)。手机相机对准纸卡上的二维码即可打开故事。
-- 想断网听，在家庭首页点「保存三篇故事，断网也能听」。三篇的录音、文字和大按钮会一起保存。听到一半，可以点篇名暂停，再点一次从原处继续。点「停止播放」会回到开头。[打开家庭首页](https://xewn.github.io/care-family-stories/) · [三篇故事离线版备用下载](https://github.com/xewn/care-family-stories/releases/download/family-three-stories-2026-12-03/three-mandarin-stories.html)
+- 想断网听，在家庭首页点「保存三篇故事，断网也能听」。三篇的录音、文字和大按钮会一起保存。播放时点「调音量」，也可用手机机身音量键。听到一半，可以点篇名暂停，再点一次从原处继续。点「停止播放」会回到开头。[打开家庭首页](https://xewn.github.io/care-family-stories/) · [三篇故事离线版备用下载](https://github.com/xewn/care-family-stories/releases/download/family-three-stories-volume-2026-12-03/three-mandarin-stories.html)
 - 想看大字，打开阅读版，点「保存故事，断网也能读」。可调字号，设备有中文声音时还可朗读。[打开大字阅读版](https://xewn.github.io/care-family-stories/reader.html) · [备用下载](https://github.com/xewn/care-family-stories/releases/download/v1.0.0/reader.html)
 
 [保存后，下次从哪里打开？](https://xewn.github.io/care-family-stories/offline-help.html)
