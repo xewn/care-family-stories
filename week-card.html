@@ -10,16 +10,28 @@ body { max-width: 44rem; margin: 1rem auto; padding: 0 min(4vw, 1.2rem); font: 1
 h1 { font-size: 1.8em; line-height: 1.25; margin: .4em 0 }
 p { margin: .6em 0 }
 button { min-height: 44px; font: inherit; padding: .25em .8em; color: inherit }
-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 1em 0 }
-th, td { border: 1px solid #40584c; padding: .25em .1em; text-align: center; line-height: 1.35 }
-td { height: 2.3em }
+table { width: 100%; border-collapse: collapse; margin: .7em 0; table-layout: fixed }
+th, td { border: 1px solid #40584c; padding: .35em; line-height: 1.45; text-align: left }
+thead th { background: #edf4ee }
+th:first-child { width: 12% }
+th:last-child { width: 18% }
+td span { display: inline-block; margin-right: .3em }
 footer { border-top: 1px solid; padding-top: .55em }
-@page { size: A4 portrait; margin: 15mm }
+@media screen and (max-width: 38rem) {
+  table, tbody, tr, td, tbody th { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tbody tr { margin-bottom: .75em; border: 1px solid #40584c }
+  tbody th, tbody td { border: 0; width: auto }
+  tbody th:first-child { width: 100%; background: #edf4ee }
+  td::before { content: attr(data-label); display: block; font-weight: bold }
+}
+@page { size: A4 portrait; margin: 12mm 13mm }
 @media print {
-  body { max-width: none; margin: 0; padding: 0; color: black; font-size: 15pt }
-  h1 { font-size: 25pt }
+  body { max-width: none; margin: 0; padding: 0; color: black; font-size: 13pt; line-height: 1.35 }
+  h1 { font-size: 22pt; margin: 0 0 .2em }
+  p { margin: .4em 0 }
   button { display: none }
-  td { height: 11mm }
+  th, td { padding: .28em .32em }
   tr, footer { break-inside: avoid }
 }
 </style>
@@ -27,19 +39,44 @@ footer { border-top: 1px solid; padding-top: .55em }
 <body><main>
 <h1>我的一周故事卡</h1>
 <button type="button" onclick="window.print()">打印一张空白卡</button>
-<p>我的试点户号 ____________________（选填，已从本站领到户号再写）</p>
-<p><strong>第一次听故事是 ______ 月 ______ 日。</strong> 从这天起，连记七天。愿意记的时候，在纸上每天勾一格，也可以留空。</p>
-<p>当天自己想听，也实际听了，就勾“自己想听”。请人帮忙打开也算。如果只是别人带着听，勾“别人带着听”。只读了纸上的故事，勾“今天没听”。</p>
+<p>试点户号 __________（有户号才填）。愿意记录时，打印后用笔圈选。</p>
+<p><strong>这张卡记哪七天？</strong> 请选一项，填这张卡的第一天。</p>
+<p>□ 家庭听故事。从第一次实际听到故事那天算起：____ 月 ____ 日。<br>
+□ 站点安排的音箱周。从本站为我安排的音箱周第一天算起：____ 月 ____ 日。</p>
+<p>两段都想记，可以各用一张。音箱周按约定日期排列七天，每天听过再圈。没有听或没领到音箱，也可照实记。</p>
+<p><strong>谁想听，声音就圈在哪一栏。</strong> 自己想听，请人帮忙开也算。按声音实际从哪里传出来圈；分不清就圈“不确定”。同一天可以圈几项，也可以留空。</p>
+<p>比如早上自己想听，用手机外放；下午别人带着听，试用音箱出了声。就在“自己想听”圈“手机或电脑”，在“别人带着听”圈“试用音箱”。只看了纸上的故事，当天可圈“没听”。</p>
 <table aria-label="一周听故事记录">
-<thead><tr><th scope="col">哪一天</th><th scope="col">自己想听</th><th scope="col">别人带着听</th><th scope="col">今天没听</th><th scope="col">记不清</th></tr></thead>
+<thead><tr><th scope="col">日子</th><th scope="col">自己想听</th><th scope="col">别人带着听</th><th scope="col">当天没听或记不清</th></tr></thead>
 <tbody>
-<tr><th scope="row">第一天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-<tr><th scope="row">第二天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-<tr><th scope="row">第三天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-<tr><th scope="row">第四天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-<tr><th scope="row">第五天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-<tr><th scope="row">第六天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-<tr><th scope="row">第七天</th><td>○</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><th scope="row">第一天</th>
+<td data-label="自己想听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="别人带着听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="当天没听或记不清"><span>没听</span> <span>记不清</span></td></tr>
+<tr><th scope="row">第二天</th>
+<td data-label="自己想听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="别人带着听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="当天没听或记不清"><span>没听</span> <span>记不清</span></td></tr>
+<tr><th scope="row">第三天</th>
+<td data-label="自己想听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="别人带着听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="当天没听或记不清"><span>没听</span> <span>记不清</span></td></tr>
+<tr><th scope="row">第四天</th>
+<td data-label="自己想听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="别人带着听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="当天没听或记不清"><span>没听</span> <span>记不清</span></td></tr>
+<tr><th scope="row">第五天</th>
+<td data-label="自己想听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="别人带着听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="当天没听或记不清"><span>没听</span> <span>记不清</span></td></tr>
+<tr><th scope="row">第六天</th>
+<td data-label="自己想听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="别人带着听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="当天没听或记不清"><span>没听</span> <span>记不清</span></td></tr>
+<tr><th scope="row">第七天</th>
+<td data-label="自己想听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="别人带着听"><span>试用音箱</span> <span>手机或电脑</span> <span>其他</span> <span>不确定</span></td>
+<td data-label="当天没听或记不清"><span>没听</span> <span>记不清</span></td></tr>
 </tbody></table>
 <p><strong>用起来怎么样？</strong> 愿意的话，可圈一项。<br>
 没有困难　／　找不到或打不开　／　听不到声音<br>
