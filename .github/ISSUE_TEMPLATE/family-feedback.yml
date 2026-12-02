@@ -1,0 +1,27 @@
+name: 家庭听故事时遇到的问题
+description: 向值班运营反馈声音听不清或播放停不下来。
+title: 家庭听故事时遇到的问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请选择遇到的问题。提交后，值班人员会按议题编号跟进。您的 GitHub 昵称和选择会公开。请勿填写姓名、电话、地址或健康信息，也不要上传图片。
+
+        想更改或撤回时，请编辑自己这条议题的正文，把问题那一行替换成另一项或「撤回这条家庭问题反馈」，保留勾选的提交确认并保存。撤回会停止运营跟进；原议题和编辑历史仍可能公开可见。
+  - type: dropdown
+    id: family_problem
+    attributes:
+      label: 家庭听故事时遇到的问题
+      options:
+        - 有声音，但听不清故事
+        - 点了停止，故事仍有声音
+        - 撤回这条家庭问题反馈
+    validations:
+      required: true
+  - type: checkboxes
+    id: public_consent
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我了解我的 GitHub 昵称和提交内容将公开，并自愿提交。
+          required: true

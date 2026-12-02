@@ -38,9 +38,9 @@ footer { border-top: 1px solid; padding-top: .55em }
 @media print {
   body { max-width: none; margin: 0; padding: 0; color: black; font-size: 13pt; line-height: 1.35 }
   h1 { font-size: 22pt; margin: 0 0 .2em }
-  p { margin: .4em 0 }
+  p { margin: .3em 0 }
   button, .screen-only { display: none }
-  th, td { padding: .28em .32em }
+  th, td { padding: .2em .32em }
   tr, footer { break-inside: avoid }
 }
 </style>
@@ -57,7 +57,7 @@ footer { border-top: 1px solid; padding-top: .55em }
 <p><label>想记哪一天 <select id="day"></select></label></p>
 <p>自己想听，请人帮忙开也算。按声音实际从哪里传出来选，可以选几项。</p>
 <div id="choices"></div>
-<p><label>这一周用起来怎么样 <select id="difficulty"><option value="">还没选</option><option>没有困难</option><option>找不到或打不开</option><option>听不到声音</option><option>操作有困难</option><option>其他困难</option><option>不想说</option></select></label></p>
+<p><label>这一周用起来怎么样 <select id="difficulty"><option value="">还没选</option><option>没有困难</option><option>找不到或打不开</option><option>听不到声音</option><option>有声音但听不清</option><option>点了停止还有声音</option><option>操作有困难</option><option>其他困难</option><option>不想说</option></select></label></p>
 <p role="status" id="saved"></p>
 <button type="button" id="forget">清除这张卡的本机记录</button>
 <div id="confirm" hidden><p id="confirm-text"></p><button type="button" id="cancel">保留记录</button> <button type="button" id="erase">确认清除</button></div>
@@ -105,9 +105,11 @@ footer { border-top: 1px solid; padding-top: .55em }
 </tbody></table>
 <p><strong>用起来怎么样？</strong> 愿意的话，可圈一项。<br>
 没有困难　／　找不到或打不开　／　听不到声音<br>
+有声音但听不清　／　点了停止还有声音<br>
 操作有困难　／　其他困难　／　不想说</p>
-<footer>这张卡归您保管，无须交回，也不用写姓名或电话。参加了站点试用的家庭，七天后可以凭试点户号口述，也可以跳过问题、拒绝回访，或凭户号退出并删除登记。</footer>
-</div></main>
+</div>
+<footer>这张卡归您保管，无须交回，也不用写姓名或电话。清除本机记录只会清空当前这张卡。参加了站点试用的家庭，七天后可以凭试点户号口述，也可以跳过问题、拒绝回访，或向站员出示或说出试点户号，要求退出并删除登记。</footer>
+</main>
 <script>
 (() => {
   // Capture the blank document before it reads any choices on this device.
