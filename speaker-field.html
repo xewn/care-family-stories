@@ -4,6 +4,9 @@
 <title>社区音箱现场记录</title>
 <style>
 *{box-sizing:border-box}body{background:#f8f7f2;color:#20372d;font:18px/1.6 "Microsoft YaHei",sans-serif;margin:0}main{max-width:42rem;padding:1.25rem;margin:auto}h1{font-size:1.9rem}h2{font-size:1.28rem;margin:.2rem 0}section{border-top:1px solid #89968b;padding:1rem 0}p{margin:.4rem 0}button,select,input{font:inherit}button{border:0;border-radius:.4rem;background:#28533c;color:white;padding:.5rem .9rem;margin:.4rem .3rem .4rem 0}label{display:block;margin:.7rem 0}select,input{display:block;max-width:100%;padding:.25rem;color:inherit}#message{font-weight:bold}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ae570d}
+#gardenText summary,#humanReading{display:inline-block;padding:.4rem 0;min-height:44px;cursor:pointer;color:#20523d;text-decoration:underline}
+#gardenText summary{display:list-item;list-style-position:inside}
+#gardenText p{font-size:1.5rem;line-height:1.8}
 </style></head><body><main>
 <h1>社区音箱现场记录</h1>
 <p>每台音箱每次试听填一份。下载的记录留在本站，只记现场观察到的结果。</p>
@@ -19,6 +22,9 @@
 <button type="button" id="stopSound">停止播放</button>
 <audio id="sample" preload="none" src="family-garden.mp3"></audio>
 <p id="toneStatus" role="status"></p>
+<details id="gardenText"><summary>听不清？看《小花园》大字全文</summary>
+<p>清晨，小花园的门开了。桂花树下，一只麻雀跳到石凳上，歪着头看叶尖上的露珠。风轻轻一吹，露珠落进草里，麻雀也跟着跳了过去。</p></details>
+<p><a id="humanReading" href="human-reading.html" target="_blank" rel="noopener">换听真人朗读《奶奶的香蕉》（新页面）</a></p>
 <p>想停时点“停止播放”，一起听音箱是否安静。声音来自别处或听不清时，可按下方步骤切回本机。</p>
 <label>现场听到的声音<select id="output"><option value="untested">未测</option><option value="target_speaker">从目标音箱发出</option><option value="other_output">从其他设备发出</option><option value="inaudible">未听到</option><option value="uncertain">无法判断</option></select></label></section>
 <section><h2>蓝牙没接好，怎么继续？</h2>
@@ -112,6 +118,10 @@ function stopFromPage() {
   soundStatus.textContent = "已停止播放。请听音箱是否安静。";
 }
 byId("stopSound").onclick = stopFromPage;
+byId("gardenText").addEventListener("toggle", () => {
+  if (byId("gardenText").open) stopFromPage();
+});
+byId("humanReading").addEventListener("click", stopFromPage);
 window.addEventListener("pagehide", stopFromPage);
 document.addEventListener("visibilitychange", () => { if (document.hidden) stopFromPage(); });
 document.addEventListener("keydown", event => { if (event.key === "Escape") stopFromPage(); });
