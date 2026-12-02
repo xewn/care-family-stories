@@ -270,6 +270,9 @@ function stopFromPage() {
   if (returnFocus && play) play.focus();
 }
 stopButton.addEventListener("click", stopFromPage);
+window.addEventListener("hashchange", () => {
+  if (active && location.hash !== "#" + active.closest("section").id) stopStory();
+});
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || event.defaultPrevented || event.isComposing || !active ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
