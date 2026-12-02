@@ -244,10 +244,9 @@ function stopStory() {
   statusText.textContent = "播放已停止。";
 }
 function stopFromPage() {
-  const play = active && active.closest("section").querySelector("[data-play]");
-  const returnFocus = document.activeElement === stopButton;
   stopStory();
-  if (returnFocus && play) play.focus();
+  stopButton.disabled = false;
+  stopButton.focus();
 }
 stopButton.addEventListener("click", stopFromPage);
 window.addEventListener("hashchange", () => {
