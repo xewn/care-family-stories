@@ -160,7 +160,7 @@ audio{width:100%;max-width:25rem}
 <p>原演示文件供每班重新填写。关闭前请保存文字回执，从“下载”中交给接班同事；断网也能打开。</p>
 <p id="shift-result" role="status"></p></div>
 <p>回执由站方保管，填写和打印均不会发送给运营方。运营方仅登记实际收到的反馈。</p>
-<p>已在试点网内、准备申请下一次试用的工作人员，请从站点工具下载页进入“站点试点意向”。</p>
+<p>已接入试点网的工作人员可<a href="https://care-device.hedou.top/station-interest/?purpose=staff-demo" rel="noreferrer">申请半小时员工演示</a>。登记表已选好演示事项，双方确认时间后才算约好。</p>
 </section>
 </main><script>
 const shiftSave = document.querySelector("#save-shift-receipt");
@@ -204,6 +204,17 @@ function showMediaTitle(title) {
     navigator.mediaSession.metadata = title
       ? new MediaMetadata({title, album: familyTitle})
       : null;
+  }
+}
+if (navigator.mediaSession) {
+  // A system Stop ends the story just like the on-screen button. Pause keeps its place.
+  try {
+    navigator.mediaSession.setActionHandler("stop", stopStory);
+    navigator.mediaSession.setActionHandler("play", () => {
+      if (active && active.paused) active.closest("section").querySelector("[data-play]").click();
+    });
+  } catch (error) {
+    if (error.name !== "NotSupportedError") throw error;
   }
 }
 let active = null;
