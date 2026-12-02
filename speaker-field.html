@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:">
 <title>社区音箱现场记录</title>
 <style>
 *{box-sizing:border-box}body{background:#f8f7f2;color:#20372d;font:18px/1.6 "Microsoft YaHei",sans-serif;margin:0}main{max-width:42rem;padding:1.25rem;margin:auto}h1{font-size:1.9rem}h2{font-size:1.28rem;margin:.2rem 0}section{border-top:1px solid #89968b;padding:1rem 0}p{margin:.4rem 0}button,select,input{font:inherit}button{border:0;border-radius:.4rem;background:#28533c;color:white;padding:.5rem .9rem;margin:.4rem .3rem .4rem 0}label{display:block;margin:.7rem 0}select,input{display:block;max-width:100%;padding:.25rem;color:inherit}#message{font-weight:bold}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ae570d}
@@ -13,8 +13,13 @@
 <p>先打开音箱，把手机或电脑和音箱的音量都调低。按自己的连接方式做：</p>
 <p><strong>用蓝牙：</strong>按音箱说明打开配对模式。在手机或电脑的“设置”里打开“蓝牙”，点自己音箱的名称。看到“已连接”后，打开“媒体输出”或“声音输出”，选这台音箱。</p>
 <p><strong>用音频线：</strong>把线的一端插入手机或电脑的耳机口或音频输出口，另一端插入音箱上标有 AUX IN 或 LINE IN 的口。音箱如有音源选择，切到 AUX 或线路输入。电脑如需选择声音输出，选插线的耳机或音频接口。</p>
-<h3>确认声音从哪里发出</h3><p>点“播放两声提示音”，听声音是否来自这台音箱。确认后，回到故事页点播一篇，再点“停止播放”，听音箱是否安静。声音来自别处或听不清时，先停下，按下方步骤切回本机。</p>
-<button type="button" id="tone">播放两声提示音</button><span id="toneStatus" role="status"></span>
+<h3>确认声音从哪里发出</h3><p>点“播放两声提示音”，听声音是否来自这台音箱。确认后，问本人愿不愿意听《小花园》。故事文字和普通话录音由人工智能生成。播放时可用设备音量键调到本人觉得舒服的音量。</p>
+<button type="button" id="tone">播放两声提示音</button>
+<button type="button" id="playStory">试听《小花园》</button>
+<button type="button" id="stopSound">停止播放</button>
+<audio id="sample" preload="none" src="family-garden.mp3"></audio>
+<p id="toneStatus" role="status"></p>
+<p>想停时点“停止播放”，一起听音箱是否安静。声音来自别处或听不清时，可按下方步骤切回本机。</p>
 <label>现场听到的声音<select id="output"><option value="untested">未测</option><option value="target_speaker">从目标音箱发出</option><option value="other_output">从其他设备发出</option><option value="inaudible">未听到</option><option value="uncertain">无法判断</option></select></label></section>
 <section><h2>蓝牙没接好，怎么继续？</h2>
 <p>如果声音从别处传来、听不清来源或配对失败，先停止播放。在本次使用的手机或电脑上断开音箱，把媒体输出选回本机并调低音量。</p>
@@ -90,13 +95,48 @@ for (const id of ["startAction","stopAction"]) {
   }
 }
 let attempts = 0;
+let generation = 0;
+let toneContext = null;
+const sample = byId("sample");
+const soundStatus = byId("toneStatus");
+function stopPlayback() {
+  generation++;
+  if (toneContext && toneContext.state !== "closed") toneContext.close().catch(() => {});
+  toneContext = null;
+  sample.pause();
+  if (sample.currentTime) sample.currentTime = 0;
+  byId("tone").disabled = false;
+}
+function stopFromPage() {
+  stopPlayback();
+  soundStatus.textContent = "已停止播放。请听音箱是否安静。";
+}
+byId("stopSound").onclick = stopFromPage;
+window.addEventListener("pagehide", stopFromPage);
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopFromPage(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape") stopFromPage(); });
+byId("playStory").onclick = async () => {
+  stopPlayback();
+  const current = generation;
+  soundStatus.textContent = "正在打开《小花园》。";
+  try {
+    await sample.play();
+    if (generation === current) soundStatus.textContent = "正在试听《小花园》。";
+  } catch {
+    if (generation === current) soundStatus.textContent = "录音未能播放。离线使用时请完整解压试听包，也可以改用大字故事共读。";
+  }
+};
+sample.onended = () => { soundStatus.textContent = "《小花园》播完了。可以问问本人听得清吗。"; };
 byId("tone").onclick = async () => {
+  stopPlayback();
+  const current = generation;
   const button = byId("tone");
   button.disabled = true;
-  let context;
   try {
-    context = new AudioContext();
+    const context = new AudioContext();
+    toneContext = context;
     await context.resume();
+    if (generation !== current) return;
     const end = context.currentTime + .8;
     for (const start of [end-.7,end-.3]) {
       const oscillator = context.createOscillator();
@@ -111,12 +151,11 @@ byId("tone").onclick = async () => {
     }
     attempts++;
     await new Promise(resolve => setTimeout(resolve,950));
-    byId("toneStatus").textContent = "请记录实际听到的结果。";
+    if (generation === current) soundStatus.textContent = "请记录实际听到的结果。";
   } catch {
-    byId("toneStatus").textContent = "提示音未能播放。可在设备声音设置中测试，或用已保存的故事确认出声位置。";
+    if (generation === current) soundStatus.textContent = "提示音未能播放。可在设备声音设置中测试，或用故事确认出声位置。";
   } finally {
-    if (context) await context.close();
-    button.disabled = false;
+    if (generation === current) stopPlayback();
   }
 };
 byId("save").onclick = () => {
