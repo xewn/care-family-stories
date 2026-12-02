@@ -8,11 +8,25 @@ h1{font-size:1.8rem;line-height:1.3}a{color:#21513a}.print-phone{display:none}
 @media print{.screen{display:none}}.meal-audio audio{display:block;width:100%;max-width:24rem}.meal-audio h2{font-size:1.3em;margin-bottom:.3em}.meal-print-link{display:none}@media print{.meal-audio{display:none}body{font-size:17pt;line-height:1.4}h1{font-size:23pt;margin:0 0 3mm}p{margin:2.5mm 0}.meal-print-link{display:flex;align-items:center;gap:4mm;break-inside:avoid;border-top:1px solid #555;padding-top:2mm;margin-top:3mm}.meal-print-link svg{flex:0 0 32mm;width:32mm;height:32mm}.meal-print-link p{margin:1mm 0}.meal-print-link a{font:11pt/1.3 sans-serif;overflow-wrap:anywhere}}</style>
 <main><nav class="screen"><a href="https://xewn.github.io/care-family-stories/">家庭故事首页（联网）</a></nav>
       <h1>在成都，哪里可以吃老年餐？</h1><section class="meal-audio" aria-labelledby="meal-listen">
-<h2 id="meal-listen">听地址和咨询电话</h2>
+<h2 id="meal-listen">听青羊区助餐地址和咨询电话</h2>
 <p>普通话合成录音。电话会慢读两遍，随时可以暂停。</p>
 <audio controls preload="none" aria-label="听成都青羊助餐地址和电话" src="chengdu-meals.mp3"></audio>
-<p><a href="chengdu-meals.mp3" download>保存助餐录音，断网时单独听</a></p>
+<p><a href="chengdu-meals.mp3" download>保存青羊录音，断网时单独听</a></p>
+</section><section class="meal-audio" aria-labelledby="yongxing-listen">
+<h2 id="yongxing-listen">听永兴街道订餐和惠民卡办理电话</h2>
+<p>普通话合成录音。先读就餐预约电话，再读办卡电话，每个号码慢读两遍。随时可以暂停。</p>
+<audio controls preload="none" aria-labelledby="yongxing-listen" src="yongxing-meals.mp3"></audio>
+<p><a href="yongxing-meals.mp3" download>保存永兴订餐和办卡录音（MP3）</a></p>
 </section>
+<script>
+const mealPlayers = document.querySelectorAll(".meal-audio audio");
+for (const player of mealPlayers) {
+  player.addEventListener("play", () => {
+    if (!player.paused) for (const other of mealPlayers) if (other !== player) other.pause();
+  });
+}
+window.addEventListener("pagehide", () => mealPlayers.forEach(player => player.pause()));
+</script>
       <p>在<a href="https://yanglao.mca.gov.cn" rel="external noreferrer">全国养老服务信息平台</a>打开“养老地图”，按所在区查助餐点。也可以请社区工作人员按街道或附近地标代查，把地址和电话抄给您。</p>
       <p><strong>出发前问一句：</strong>“我住在附近，今天中午能来吃饭吗？几点到、多少钱，需要提前订吗？”</p>
       <p><strong>青羊区外金沙附近</strong>可先向椿萱茂·珉湾长者社区咨询。地址是清波路 143 号。今天是否对外供餐，请先电话确认。</p>
@@ -27,7 +41,7 @@ h1{font-size:1.8rem;line-height:1.3}a{color:#21513a}.print-phone{display:none}
 <p><a class="dial" href="tel:02885666852">拨打永兴场社区惠民卡办理电话 028-85666852</a><br>办卡地点：黄金桥路 199 号。</p></section>
 <p class="screen">据<a href="https://www.guanghan.gov.cn/wcm.files/upload/CMSguanghan/eupload/ueditor/file/20250212/1739343395339091461.pdf#page=6">政府简报第 6 页</a>，微信搜索公众号“成德眉资同城化暨成都都市圈建设”，可从“同城服务”进入“养老地图”查助餐点。菜单如有调整，可请社区代查。</p>
 <p class="screen"><a href="chengdu-meals.pdf" download="成都助餐纸条.pdf">保存一页打印版（PDF）</a>。可在下载目录打开，交给打印店按 A4 纵向打印。</p>
-<p class="screen"><a href="downloads/chengdu-meals-offline.bin" download="成都助餐纸条.html">保存纸条和录音，出门时看或听（约 1.2 MB）</a></p>
+<p class="screen"><a href="downloads/chengdu-meals-offline.bin" download="成都助餐纸条.html">保存纸条和录音，出门时看或听</a></p>
 <section class="notes"><h2>请工作人员代问，把这张答复给我</h2>
 <p>我没有智能手机，请用站里的电话帮我问今天这顿饭。</p>
 <p>日期 ______　□午餐　□晚餐　点位 ______________</p>
