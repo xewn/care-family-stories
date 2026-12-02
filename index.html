@@ -48,6 +48,7 @@ main { container-type: inline-size; }
   .controls { display: contents; }
   #stop:enabled { position: sticky; top: 0; z-index: 1; }
 }
+#volume-panel summary{min-height:44px;cursor:pointer}#story-volume{width:min(100%,12rem);min-height:44px;vertical-align:middle}
 </style>
 <link rel="alternate" type="application/rss+xml" title="安心照护 · 随身听故事" href="https://xewn.github.io/care-family-stories/family-stories.xml">
 </head>
@@ -73,6 +74,9 @@ main { container-type: inline-size; }
 <div class="controls" hidden>
   <p id="status" role="status" tabindex="-1">选一篇故事，点「播放」。</p>
   <button id="stop" aria-keyshortcuts="Escape" disabled>停止播放（Esc）</button>
+  <details id="volume-panel"><summary>调音量</summary>
+  <label hidden>故事音量 <input id="story-volume" type="range" min="0" max="100" step="5" value="100"></label>
+  <p>手机也可在播放时按机身音量键，调节媒体音量。</p></details>
   <div id="after-story" role="group" aria-label="故事播完后的选择" tabindex="-1" hidden>
     <button id="finish">今天听到这里</button><button id="next">接着听另一篇</button>
   </div>
@@ -232,6 +236,18 @@ document.querySelectorAll(".share-story").forEach(panel => {
   });
 });
 </script><script>
+const volumeSlider = document.querySelector("#story-volume");
+const storyPlayers = [...document.querySelectorAll("section audio")];
+const volumeProbe = document.createElement("audio");
+try {
+  volumeProbe.volume = 0.5;
+  if (volumeProbe.volume === 0.5) {
+    volumeSlider.parentElement.hidden = false;
+    volumeSlider.addEventListener("input", () => {
+      for (const player of storyPlayers) player.volume = Number(volumeSlider.value) / 100;
+    });
+  }
+} catch { /* Some devices handle media volume through their own controls. */ }
 const statusText = document.querySelector("#status");
 const stopButton = document.querySelector("#stop");
 const choices = document.querySelector("#after-story");
