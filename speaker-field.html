@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>社区音箱现场记录</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f2;color:#20372d;font:18px/1.6 "Microsoft YaHei",sans-serif;margin:0}main{max-width:42rem;padding:1.25rem;margin:auto}h1{font-size:1.9rem}h2{font-size:1.28rem;margin:.2rem 0}section{border-top:1px solid #89968b;padding:1rem 0}p{margin:.4rem 0}button,select,input{font:inherit}button{border:0;border-radius:.4rem;background:#28533c;color:white;padding:.5rem .9rem;margin:.4rem .3rem .4rem 0}label{display:block;margin:.7rem 0}select,input{display:block;max-width:100%;padding:.25rem;color:inherit}#message{font-weight:bold}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ae570d}
+</style></head><body><main>
+<h1>社区音箱现场记录</h1>
+<p>每台音箱每次试听填一份。下载的记录留在本站，只记现场观察到的结果。</p>
+<label>这次是谁参加？<select id="sessionKind" required><option value="">请选择场次</option><option value="staff">仅员工演练或设备检查</option><option value="family">有真实家庭参加</option></select></label>
+<label>设备型号或试点编号<input id="device" maxlength="60" placeholder="可留空，请勿填写姓名"></label>
+<section><h2>确认声音从哪里发出</h2>
+<p>在手机或电脑上选好声音输出，调低音量，再点下面的按钮。请身边的人确认两声提示音从哪台设备发出。</p>
+<button type="button" id="tone">播放两声提示音</button><span id="toneStatus" role="status"></span>
+<label>现场听到的声音<select id="output"><option value="untested">未测</option><option value="target_speaker">从目标音箱发出</option><option value="other_output">从其他设备发出</option><option value="inaudible">未听到</option><option value="uncertain">无法判断</option></select></label></section>
+<section><h2>蓝牙没接好，怎么继续？</h2>
+<p>如果声音从别处传来、听不清来源或配对失败，先停止播放。在本次使用的手机或电脑上断开音箱，把媒体输出选回本机并调低音量。</p>
+<p>征得在场人同意后，用本机打开离线故事，点播后立即点停止。请旁边的人确认本机出声、原音箱一直安静。来源仍不清楚就用纸卡共读。交给下一家前，再看一次蓝牙设置，确认上家的设备已断开。</p>
+<label>本次实际采用的方式<select id="fallback"><option value="untested">未试或无需切换</option><option value="local_verified">本机播放并停止，已确认原音箱安静</option><option value="paper">改用纸卡共读</option><option value="unresolved">未能确认声音来源，已结束播放</option></select></label>
+<label>交给下一家前的蓝牙状态<select id="handoff"><option value="untested">未核对或未交接</option><option value="disconnected">上家设备显示已断开</option><option value="connected">仍连接，暂缓交接</option><option value="uncertain">无法判断，暂缓交接</option></select></label></section>
+<section><h2>音箱能否独立听口令</h2>
+<p>断开电脑或手机与音箱的音频连接，退出外接设备的语音助手。在音箱上用它支持的口令点播一个故事，再尝试停止。</p>
+<label>实际观察<select id="standalone"><option value="untested">未测</option><option value="played_and_stopped">音箱独立收到口令，播出故事并停止</option><option value="play_only">音箱独立播出故事，未能停止</option><option value="failed">已尝试，未能点播</option><option value="host_required">需要电脑或手机识别口令</option><option value="uncertain">无法判断由哪台设备识别</option></select></label></section>
+<section><h2>长者亲手试用</h2>
+<p>长者愿意尝试时，请其自行点播并停止。两步分别记录，家属或工作人员代操作也可以如实选择。</p>
+<label>这次用的入口<select id="entry"><option value="untested">未测</option><option value="windows_voice">Windows 语音端</option><option value="windows_buttons">Windows 按钮</option><option value="speaker">音箱自身口令</option><option value="speaker_buttons">音箱实体按键</option><option value="web">收听页或离线故事包</option></select></label>
+<label>点播故事<select id="startAction"></select></label><label>停止播放<select id="stopAction"></select></label></section>
+<section><h2>故事听清了吗？</h2>
+<p>听完一段再问本人。愿意的话，可以说说听清了哪一句。只记选项，不记原话；两项都可以跳过。</p>
+<label>问的是哪一种声音？
+<select id="storyVoice">
+  <option value="untested">未测或未记录</option>
+  <option value="recording">故事原录音</option>
+  <option value="device_voice">本机中文声音</option>
+  <option value="staff_reading">站员现场朗读</option>
+  <option value="other">其他声音</option>
+  <option value="uncertain">无法判断</option>
+</select></label>
+<label>本人说故事里的话听清了吗？
+<select id="storyClarity">
+  <option value="untested">未询问或未试听</option>
+  <option value="clear">本人说听清了</option>
+  <option value="partial">本人说只听清一部分</option>
+  <option value="unclear">本人说没听清</option>
+  <option value="uncertain">本人表示无法判断</option>
+  <option value="declined">本人选择不回答</option>
+</select></label></section>
+<section><h2>操作提示和停止方式</h2>
+<label>本人说操作提示听清了吗？
+<select id="promptClarity">
+  <option value="untested">未询问或未观察</option>
+  <option value="clear">本人说听清了</option>
+  <option value="partial">本人说只听清一部分</option>
+  <option value="unclear">本人说没听清</option>
+  <option value="no_prompt">这次没有操作提示</option>
+  <option value="declined">本人选择不回答</option>
+  <option value="uncertain">本人表示无法判断</option>
+</select></label>
+<label>播放中说出停止口令后，设备有什么反应？
+<select id="voiceStopFeedback">
+  <option value="untested">未观察或未尝试</option>
+  <option value="stopped">播放停下</option>
+  <option value="resumed">播放短暂停下又自行恢复</option>
+  <option value="responded_playing">有提示音、灯光或回答，仍在播放</option>
+  <option value="no_response_playing">没看到或听到回应，仍在播放</option>
+  <option value="no_voice">设备不支持语音口令</option>
+  <option value="declined">本人选择不试</option>
+  <option value="uncertain">无法判断</option>
+</select></label>
+<label>播放中按机身的播放／暂停键或停止键后，声音停了吗？
+<select id="physicalStop">
+  <option value="untested">未观察或未尝试</option>
+  <option value="stopped">播放停下</option>
+  <option value="continued">仍在播放</option>
+  <option value="resumed">播放短暂停下又自行恢复</option>
+  <option value="no_key">没有相应的实体键</option>
+  <option value="declined">本人选择不试</option>
+  <option value="uncertain">无法判断</option>
+</select></label>
+<p>麦克风静音键只用于关麦。如果只试了静音键，实体播放键一项保留“未观察或未尝试”。</p></section>
+<button type="button" id="save">保存本地记录</button><p id="message" role="status"></p>
+</main><script>
+const byId = id => document.getElementById(id);
+for (const id of ["startAction","stopAction"]) {
+  for (const [key,label] of [["untested","未测"],["independent","本人独立完成"],["prompted","提示后本人完成"],["assisted","他人代操作"],["failed","本人尝试未完成"],["declined","本人选择不试"]]) {
+    byId(id).add(new Option(label,key));
+  }
+}
+let attempts = 0;
+byId("tone").onclick = async () => {
+  const button = byId("tone");
+  button.disabled = true;
+  let context;
+  try {
+    context = new AudioContext();
+    await context.resume();
+    const end = context.currentTime + .8;
+    for (const start of [end-.7,end-.3]) {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.frequency.value = 580;
+      gain.gain.setValueAtTime(0,start);
+      gain.gain.linearRampToValueAtTime(.10,start+.025);
+      gain.gain.linearRampToValueAtTime(0,start+.22);
+      oscillator.connect(gain).connect(context.destination);
+      oscillator.start(start);
+      oscillator.stop(start+.23);
+    }
+    attempts++;
+    await new Promise(resolve => setTimeout(resolve,950));
+    byId("toneStatus").textContent = "请记录实际听到的结果。";
+  } catch {
+    byId("toneStatus").textContent = "提示音未能播放。可在设备声音设置中测试，或用已保存的故事确认出声位置。";
+  } finally {
+    if (context) await context.close();
+    button.disabled = false;
+  }
+};
+byId("save").onclick = () => {
+  const sessionKind = byId("sessionKind");
+  if (!sessionKind.value) {
+    byId("message").textContent = "请选择员工演练或有真实家庭参加，再保存。";
+    sessionKind.focus();
+    return;
+  }
+  const observed = {};
+  for (const id of ["output","fallback","handoff","standalone","entry","startAction","stopAction","promptClarity","voiceStopFeedback","physicalStop","storyVoice","storyClarity"]) {
+    const choice = byId(id).selectedOptions[0];
+    observed[id] = {value:choice.value,label:choice.text};
+  }
+  if (observed.entry.value === "untested" &&
+      [observed.startAction,observed.stopAction].some(item => !["untested","declined"].includes(item.value))) {
+    byId("message").textContent = "请选一下长者使用的入口，再保存。";
+    return;
+  }
+  const now = new Date();
+  const report = {format:"care-speaker-field-v1", sessionKind:sessionKind.value, time:now.toISOString(), device:byId("device").value.trim(), toneAttempts:attempts, observations:observed};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "音箱现场记录-" + now.toISOString().replace(/[:.]/g,"-") + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  byId("message").textContent = "已发起下载。请在浏览器下载列表中确认记录已保存。";
+};
+</script></body></html>
