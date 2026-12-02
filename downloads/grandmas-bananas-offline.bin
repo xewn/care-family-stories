@@ -30,7 +30,10 @@ play.addEventListener('click', async () => {
   pending = true;
   stop.disabled = false;
   status.textContent = '正在打开录音。';
-  try { await audio.play(); } catch (error) {
+  try {
+    if (audio.error) audio.load();
+    await audio.play();
+  } catch (error) {
     if (error.name === 'AbortError' || !pending) return;
     reset(); status.textContent = '未能播放。请用浏览器打开这个文件后再点播放朗读。';
   }
