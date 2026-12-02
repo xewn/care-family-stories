@@ -2,28 +2,42 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首场家庭选择计数页</title>
 <style>
 *{box-sizing:border-box}body{font:16px/1.48 "Microsoft YaHei",sans-serif;color:#172e28;max-width:780px;margin:auto;padding:18px}h1{margin:0;font-size:26px}h2{font-size:17px;margin:12px 0 4px}p{margin:5px 0}table{width:100%;border-collapse:collapse;text-align:center;margin:8px 0}td,th{border:1px solid #54655d;padding:2px}thead{background:#eaf2ed}tbody td{font-size:19px}.meta{border-block:1px solid;padding:6px 0} @page{size:A4 portrait;margin:12mm} @media print{body{padding:0;font-size:10.5pt;max-width:none}h1{font-size:19pt}h2{font-size:12pt}tr{break-inside:avoid}}
+
+.stop-counts { table-layout:fixed; text-align:center }
+.stop-counts th,.stop-counts td { padding:2px; min-width:0; text-align:center }
+.stop-counts th:first-child { width:23% }
+@media(max-width:480px){body{padding:10px}table{table-layout:fixed}td,th{min-width:0;overflow-wrap:anywhere}tbody td{font-size:1rem}}
+@media print {body{font-size:10pt;line-height:1.32}h2{margin:6px 0 2px}p{margin:3px 0}table{margin:4px 0}th,td{padding:1px 3px}tbody td{font-size:11pt}.stop-counts td{height:5mm}}
 </style><main><h1>首场家庭选择计数页</h1><p class="meta">站点代号 ______　日期 __________　场次 _____　页码 _____　□ 真实　□ 演练</p>
 <h2>两项都能提供时，向每户问一次</h2>
 <p>“今天可以听一段故事，也可以查今天的供餐信息。您想试哪样？两样都可以，也可以都不选，或跳过这个问题。”</p>
-<p>同场共用一处邀请台。每户首次听到两项邀请时用一行，告诉对方页码和行号。同住家人、换桌或回来再试都沿用原行。无法确认是否已记的接触只画正字在此处 ______，单报待核人次。表上只记勾选，不填身份、电话或户号。</p>
-<table><thead><tr><th rowspan="2">行号</th><th colspan="4">本户今天的选择</th><th colspan="2">本户当场确认完成</th></tr>
-<tr><th>听故事</th><th>查餐</th><th>都不选</th><th>未答／拒答</th><th>听到故事</th><th>获供餐答复</th></tr></thead><tbody>
-<tr><th scope="row">01</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">02</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">03</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">04</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">05</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">06</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">07</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">08</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">09</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">10</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">11</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
-<tr><th scope="row">12</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+<p>同场共用一处邀请台。每户首次听到两项邀请时用一行，告诉对方页码和行号。同住家人、换桌或回来再试都沿用原行。无法确认是否已记的接触只画正字在此处 ______，单报待核人次。表上只记选择和观察，不填身份、电话或户号。</p>
+<p>每个参与试听的家庭先由一位自愿者选一次播放来观察。只问餐或未参加试听写“—／—”。同户按原行记一次，可以随时帮忙，无需重试。</p><p>出声写“箱”（确认实体音箱出声）或“本”（确认手机／电脑自身出声）。未播出或听不出来源写“疑”，停止写“未观”。声音响起后，观察这一次操作。本人独立停下写“独停”，提示或协助后本人停下写“助停”，他人代为停下写“代停”，尝试后声音仍继续写“未停”，本人选择不试或未观察到结果写“未观”。</p>
+<table><thead><tr><th rowspan="2">行号</th><th colspan="4">本户今天的选择</th><th colspan="2">本户当场确认完成</th><th colspan="2">一次试听</th></tr>
+<tr><th>听故事</th><th>查餐</th><th>都不选</th><th>未答／拒答</th><th>听到故事</th><th>获供餐答复</th><th>出声</th><th>停止</th></tr></thead><tbody>
+<tr><th scope="row">01</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">02</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">03</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">04</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">05</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">06</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">07</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">08</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">09</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">10</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">11</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+<tr><th scope="row">12</th><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
 </tbody></table>
 <p>前两栏可同时勾。明确表示两样都不选才勾“都不选”。没有得到答复只勾“未答／拒答”。完成栏分别请本人或受托人确认实际听到了故事、收到当餐已核实的供餐答复。只领卡、仅点播、转交待查均留空。</p>
 <h2>散场合计（多页只在末页填一次）</h2>
 <p>受邀去重户 ____ ＝ 仅故事 ____ ＋ 仅查餐 ____ ＋ 两样都选 ____ ＋ 都不选 ____ ＋ 未答／拒答 ____。各项选择率都除以受邀去重户数，分母为零填“无样本”。</p>
 <p>确认听到 ____ 户，获供餐答复 ____ 户，两项均完成 ____ 户。至少完成一项 ____ 户＝前两数相加再减两项均完成户。完成栏空白表示未确认。</p>
+<table class="stop-counts" aria-label="各出声方式的停止结果户数"><thead><tr><th scope="col">出声</th><th scope="col">独停</th><th scope="col">助停</th><th scope="col">代停</th><th scope="col">未停</th><th scope="col">未观</th><th scope="col">小计</th></tr></thead><tbody>
+<tr><th scope="row">箱（实体音箱）</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">本（手机／电脑）</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">疑（出声未确认）</th><td>—</td><td>—</td><td>—</td><td>—</td><td></td><td></td></tr>
+</tbody></table>
+<p>参与试听 ____ 户 ＝ 三行小计之和 ＋ 漏填待核 ____ 户。每行小计为本行各档户数之和。已核零写 0，未核写“待核”。参与户已核为零时写“无样本”，无需填写分项。</p>
+<p>参与试听但出声或结果漏填的户单列待核，不能补作未观。七天复听另用本人自留的故事卡，仅经本人同意入组后由站内另行核对。</p>
 <p>本场实付 ____ 元，投入 ____ 人分钟。按凭据、岗位实际用时核对，含准备、失败尝试与收尾。两人各做十分钟记二十人分钟。已核零填 0，未核填“待核”。本场只汇总一次，跨场共用费用按实际用量分摊。月报新增户与渠道成本另凭正式回执、账务及历史去重核算。</p>
 </main></html>

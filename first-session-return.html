@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>首场汇总交接单</title>
-<style>*{box-sizing:border-box}body{max-width:48rem;margin:auto;padding:1rem;color:#203d32;font:1.1rem/1.6 "Microsoft YaHei",sans-serif}h1,h2{line-height:1.3}h2{font-size:1.25rem}a{color:#21513a}table{width:100%;border-collapse:collapse}th,td{border:1px solid #61776b;text-align:left;padding:.35rem}td{min-width:3rem}small{font-size:.9rem}@page{size:A4 portrait;margin:15mm}@media print{body{font-size:11pt;padding:0}h1{font-size:18pt}.screen{display:none}table{break-inside:avoid}}</style></head><body><main>
+<style>*{box-sizing:border-box}body{max-width:48rem;margin:auto;padding:1rem;color:#203d32;font:1.1rem/1.6 "Microsoft YaHei",sans-serif}h1,h2{line-height:1.3}h2{font-size:1.25rem}a{color:#21513a}table{width:100%;border-collapse:collapse}th,td{border:1px solid #61776b;text-align:left;padding:.35rem}td{min-width:3rem}small{font-size:.9rem}@page{size:A4 portrait;margin:15mm}@media print{body{font-size:11pt;padding:0}h1{font-size:18pt}.screen{display:none}table{break-inside:avoid}}
+.stop-counts { table-layout:fixed; text-align:center }
+.stop-counts th,.stop-counts td { padding:2px; min-width:0; text-align:center }
+.stop-counts th:first-child { width:23% }
+@media(max-width:480px){body{padding:10px}table{table-layout:fixed}td,th{min-width:0;overflow-wrap:anywhere}tbody td{font-size:1rem}}
+@media print {body{font-size:10pt;line-height:1.32}h2{margin:6px 0 2px}p{margin:3px 0}table{margin:4px 0}th,td{padding:1px 3px}tbody td{font-size:11pt}.stop-counts td{height:5mm}}
+</style></head><body><main>
 <h1>首场汇总交接单</h1>
 <p class="screen">先用浏览器菜单打印本页，或把下面的合计抄到本站约定的私下交接渠道。</p>
 <p>站点代号 ______　日期 __________　场次 _____　类别（只选一项） □ 真实家庭到场　□ 员工演练</p>
@@ -14,6 +20,14 @@
 <tr><th>未答／拒答</th><td></td><th>本场实付（元）</th><td></td></tr>
 <tr><th colspan="2">费用和工时未核请写“待核”</th><th>投入（人分钟）</th><td></td></tr>
 </tbody></table>
+<h2>当场试听停止结果（去重户数）</h2><p>按同户一位自愿者的一次播放抄录，未参加试听的家庭跳过。独停为本人独立停下，助停为提示或协助后本人停下，代停为他人操作，未停为尝试后仍有声音，未观为未试或未观察。未确认出声归“疑／未观”。</p>
+<table class="stop-counts" aria-label="各出声方式的停止结果户数"><thead><tr><th scope="col">出声</th><th scope="col">独停</th><th scope="col">助停</th><th scope="col">代停</th><th scope="col">未停</th><th scope="col">未观</th><th scope="col">小计</th></tr></thead><tbody>
+<tr><th scope="row">箱（实体音箱）</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">本（手机／电脑）</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">疑（出声未确认）</th><td>—</td><td>—</td><td>—</td><td>—</td><td></td><td></td></tr>
+</tbody></table>
+<p>参与试听 ____ 户 ＝ 三行小计之和 ＋ 漏填待核 ____ 户。每行小计为本行各档户数之和。已核零写 0，未核写“待核”。参与户已核为零时写“无样本”，无需填写分项。</p>
+<p>漏填沿用本站原表核对，缺证保留待核。此单只汇总当场情况，扩机另核经同意入组家庭的实体音箱观察及七天主动使用记录。</p>
 <h2>私下交给谁</h2><p>把本单交本站值班负责人。负责人核对类别和数字，经站方同意，通过办场前与项目运营约定的私下渠道转交；也可当面交纸单。尚无对接岗位时由站方暂存，记“待交”。请接收岗位回一句“已收”并写明场次。重交时写“修订”，沿用原场次。</p>
 <p>进度　□ 待交　□ 已交本站　□ 项目运营已确认收到<br>收件岗位 __________　确认日期 __________</p>
 <h2>自愿公开报一声</h2><p>联网后可在<a href="https://github.com/xewn/care-family-stories/issues/new?template=first-session.yml" rel="noreferrer">GitHub 选择首场结果</a>。需用自己的账号登录，昵称和所选结果公开。只选真实首场或员工演练及粗略结果，勿上传纸单、照片、具体户数或站点信息。提交后可记下议题编号。运营按站员自报登记，家庭和站点数量另行核实。</p>
