@@ -9,8 +9,11 @@
 <p>每台音箱每次试听填一份。下载的记录留在本站，只记现场观察到的结果。</p>
 <label>这次是谁参加？<select id="sessionKind" required><option value="">请选择场次</option><option value="staff">仅员工演练或设备检查</option><option value="family">有真实家庭参加</option></select></label>
 <label>设备型号或试点编号<input id="device" maxlength="60" placeholder="可留空，请勿填写姓名"></label>
-<section><h2>确认声音从哪里发出</h2>
-<p>在手机或电脑上选好声音输出，调低音量，再点下面的按钮。请身边的人确认两声提示音从哪台设备发出。</p>
+<section aria-labelledby="first-connection"><h2 id="first-connection" tabindex="-1">第一次接音箱</h2>
+<p>先打开音箱，把手机或电脑和音箱的音量都调低。按自己的连接方式做：</p>
+<p><strong>用蓝牙：</strong>按音箱说明打开配对模式。在手机或电脑的“设置”里打开“蓝牙”，点自己音箱的名称。看到“已连接”后，打开“媒体输出”或“声音输出”，选这台音箱。</p>
+<p><strong>用音频线：</strong>把线的一端插入手机或电脑的耳机口或音频输出口，另一端插入音箱上标有 AUX IN 或 LINE IN 的口。音箱如有音源选择，切到 AUX 或线路输入。电脑如需选择声音输出，选插线的耳机或音频接口。</p>
+<h3>确认声音从哪里发出</h3><p>点“播放两声提示音”，听声音是否来自这台音箱。确认后，回到故事页点播一篇，再点“停止播放”，听音箱是否安静。声音来自别处或听不清时，先停下，按下方步骤切回本机。</p>
 <button type="button" id="tone">播放两声提示音</button><span id="toneStatus" role="status"></span>
 <label>现场听到的声音<select id="output"><option value="untested">未测</option><option value="target_speaker">从目标音箱发出</option><option value="other_output">从其他设备发出</option><option value="inaudible">未听到</option><option value="uncertain">无法判断</option></select></label></section>
 <section><h2>蓝牙没接好，怎么继续？</h2>

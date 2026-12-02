@@ -14,7 +14,7 @@
 
 在手机或电脑的“下载”中找到保存的 HTML 文件，选择浏览器打开。文件保存后可以断网使用。若手机预览页没有播放按钮，请在浏览器中打开录音版。
 
-Windows 家庭版 v1.1.10 提供三篇普通话故事。完整解压，打开「安心陪伴.exe」，点篇名就能听。有本机简体中文语音识别时，也可点「说一句」报篇名，核对后点「播放」。想结束时点「停止并关麦」或按 Esc。若想用声音停止，先在播放时点「仅本篇开麦听‘请停一下’」，再说「请停一下」。[下载 Windows 三篇故事包 v1.1.10](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.10.zip) · [发行说明和备用下载](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.10)
+Windows 家庭版 v1.1.11 提供三篇普通话故事。完整解压，打开「安心陪伴.exe」，点篇名就能听。有本机简体中文语音识别时，也可点「说一句」报篇名，核对后点「播放」。想结束时点「停止并关麦」或按 Esc。按 Esc 后再按回车，故事会保持停止。若想用声音停止，先在播放时点「仅本篇开麦听‘请停一下’」，再说「请停一下」。[下载 Windows 三篇故事包 v1.1.11](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.11.zip) · [发行说明和备用下载](https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.11)
 
 [Windows v1.1.0](https://github.com/xewn/care-family-stories/releases/download/speaker-v1.1.0/family-speaker-windows-v1.1.0.zip) · [v1.1.0 备用下载](https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.0.zip)
 
