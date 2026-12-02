@@ -214,7 +214,7 @@ function showMediaTitle(title) {
 if (navigator.mediaSession) {
   // A system Stop ends the story just like the on-screen button. Pause keeps its place.
   try {
-    navigator.mediaSession.setActionHandler("stop", stopStory);
+    navigator.mediaSession.setActionHandler("stop", stopFromPage);
     navigator.mediaSession.setActionHandler("play", () => {
       if (active && active.paused) active.closest("section").querySelector("[data-play]").click();
     });
