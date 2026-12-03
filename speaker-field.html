@@ -37,8 +37,10 @@
 <label>实际观察<select id="standalone"><option value="untested">未测</option><option value="played_and_stopped">音箱独立收到口令，播出故事并停止</option><option value="play_only">音箱独立播出故事，未能停止</option><option value="failed">已尝试，未能点播</option><option value="host_required">需要电脑或手机识别口令</option><option value="uncertain">无法判断由哪台设备识别</option></select></label></section>
 <section><h2>长者亲手试用</h2>
 <p>长者愿意尝试时，请其自行点播并停止。两步分别记录，家属或工作人员代操作也可以如实选择。</p>
-<label>这次用的入口<select id="entry"><option value="untested">未测</option><option value="windows_voice">Windows 语音端</option><option value="windows_buttons">Windows 按钮</option><option value="speaker">音箱自身口令</option><option value="speaker_buttons">音箱实体按键</option><option value="web">收听页或离线故事包</option></select></label>
-<label>点播故事<select id="startAction"></select></label><label>停止播放<select id="stopAction"></select></label></section>
+<label>用什么点播？<select id="startEntry"></select></label>
+<label>点播故事的结果<select id="startAction"></select></label>
+<label>用什么停止？<select id="stopEntry"></select></label>
+<label>停止播放的结果<select id="stopAction"></select></label></section>
 <section><h2>故事听清了吗？</h2>
 <p>听完一段再问本人。愿意的话，可以说说听清了哪一句。只记选项，不记原话；两项都可以跳过。</p>
 <label>问的是哪一种声音？
@@ -95,6 +97,14 @@
 <button type="button" id="save">保存本地记录</button><p id="message" role="status"></p>
 </main><script>
 const byId = id => document.getElementById(id);
+for (const id of ["startEntry","stopEntry"]) {
+  for (const [key,label] of [
+    ["untested","未试"],["android_voice","安卓试用版里点“说一句”发口令"],["android_buttons","安卓试用版的屏幕按钮"],
+    ["windows_voice","Windows 语音口令"],["windows_buttons","Windows 程序的按钮"],
+    ["speaker","音箱自身口令"],["speaker_buttons","音箱实体按键"],
+    ["web","收听页或离线故事页"],["other","其他方式"],["uncertain","现场未看清使用方式"]
+  ]) byId(id).add(new Option(label,key));
+}
 for (const id of ["startAction","stopAction"]) {
   for (const [key,label] of [["untested","未测"],["independent","本人独立完成"],["prompted","提示后本人完成"],["assisted","他人代操作"],["failed","本人尝试未完成"],["declined","本人选择不试"]]) {
     byId(id).add(new Option(label,key));
@@ -176,17 +186,19 @@ byId("save").onclick = () => {
     return;
   }
   const observed = {};
-  for (const id of ["output","fallback","handoff","standalone","entry","startAction","stopAction","promptClarity","voiceStopFeedback","physicalStop","storyVoice","storyClarity"]) {
+  for (const id of ["output","fallback","handoff","standalone","startEntry","startAction","stopEntry","stopAction","promptClarity","voiceStopFeedback","physicalStop","storyVoice","storyClarity"]) {
     const choice = byId(id).selectedOptions[0];
     observed[id] = {value:choice.value,label:choice.text};
   }
-  if (observed.entry.value === "untested" &&
-      [observed.startAction,observed.stopAction].some(item => !["untested","declined"].includes(item.value))) {
-    byId("message").textContent = "请选一下长者使用的入口，再保存。";
-    return;
+  for (const [entry,action,label] of [["startEntry","startAction","点播"],["stopEntry","stopAction","停止"]]) {
+    if (observed[entry].value === "untested" && !["untested","declined"].includes(observed[action].value)) {
+      byId("message").textContent = `请记录${label}时使用的方式。没看清可选“现场未看清使用方式”。`;
+      byId(entry).focus();
+      return;
+    }
   }
   const now = new Date();
-  const report = {format:"care-speaker-field-v1", sessionKind:sessionKind.value, time:now.toISOString(), device:byId("device").value.trim(), toneAttempts:attempts, observations:observed};
+  const report = {format:"care-speaker-field-v2", sessionKind:sessionKind.value, time:now.toISOString(), device:byId("device").value.trim(), toneAttempts:attempts, observations:observed};
   const url = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
   const link = document.createElement("a");
   link.href = url;
