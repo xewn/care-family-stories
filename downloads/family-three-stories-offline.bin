@@ -96,7 +96,7 @@ main { container-type: inline-size; }
 <p>从下载目录打开日历文件，核对日期后自行确认添加。文件在本机生成。已添加的日程可在自己的日历中删除。</p>
 </details>
 <p><a href="https://xewn.github.io/care-family-stories/reader.html">打开大字阅读版</a></p>
-<p><a href="https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.4.zip" download>下载 Windows 语音包：选故事、问老年餐</a><br>完整解压后打开“安心陪伴.exe”。点故事就能听，也能看全文。用“说一句”选篇后，先看屏幕上的篇名，点“播放《篇名》”开始，点“不播放”取消。想重新选就再点“说一句”。播放时可点窗口底部的“停止并关麦”。想问老年餐，可点“我想问老年餐”。<a href="https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.4">发行说明和备用下载（GitHub）</a></p>
+<p><a href="https://xewn.github.io/care-family-stories/downloads/family-speaker-windows-v1.1.11.zip" download>下载 Windows 语音包：选故事、问老年餐</a><br>完整解压后打开“安心陪伴.exe”。点故事就能听，也能看全文。用“说一句”选篇后，先看屏幕上的篇名，点“播放《篇名》”开始，点“不播放”取消。想重新选就再点“说一句”。播放时可点窗口底部的“停止并关麦”。想问老年餐，可点“我想问老年餐”。<a href="https://github.com/xewn/care-family-stories/releases/tag/speaker-v1.1.11">发行说明和备用下载（GitHub）</a></p>
 <p><a href="https://xewn.github.io/care-family-stories/card.html">打印一张扫码听故事卡</a><br><a href="https://xewn.github.io/care-family-stories/story-sheet.html">打印两篇大字故事全文</a></p>
 <details><summary>把收听网址留给家人</summary>
 <p><a id="family-address" style="overflow-wrap:anywhere" href="https://xewn.github.io/care-family-stories/">https://xewn.github.io/care-family-stories/</a></p>
