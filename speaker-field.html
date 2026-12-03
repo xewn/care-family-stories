@@ -96,7 +96,8 @@
   <option value="uncertain">无法判断</option>
 </select></label>
 <p>麦克风静音键只用于关麦。如果只试了静音键，实体播放键一项保留“未观察或未尝试”。</p></section>
-<button type="button" id="save">保存本地记录</button><p id="message" role="status"></p>
+<button type="button" id="save">保存本地记录</button>
+<button type="button" id="nextSession">下一家或下一台：开始新记录</button><p id="message" role="status"></p>
 </main><script>
 const byId = id => document.getElementById(id);
 for (const id of ["startEntry","stopEntry"]) {
@@ -132,6 +133,28 @@ function stopFromPage() {
   stopPlayback();
   soundStatus.textContent = "已停止播放。请听音箱是否安静。";
 }
+const sessionKind = byId("sessionKind");
+let activeKind = sessionKind.value;
+function startSession(nextKind) {
+  if (!window.confirm("开始新记录会清空本页。需要保留本次记录时，请先确认文件已下载；也可以取消，继续填写或重试保存。")) {
+    sessionKind.value = activeKind;
+    return;
+  }
+  stopPlayback();
+  attempts = 0;
+  for (const select of document.querySelectorAll("select")) select.selectedIndex = 0;
+  byId("device").value = "";
+  byId("gardenText").open = false;
+  soundStatus.textContent = "";
+  activeKind = sessionKind.value = nextKind;
+  byId("message").textContent = "已开始新的空白记录。";
+  sessionKind.focus();
+}
+sessionKind.onchange = () => {
+  if (activeKind) startSession(sessionKind.value);
+  else activeKind = sessionKind.value;
+};
+byId("nextSession").onclick = () => startSession("");
 byId("stopSound").onclick = stopFromPage;
 byId("gardenText").addEventListener("toggle", () => {
   if (byId("gardenText").open) stopFromPage();
