@@ -13,6 +13,7 @@ h2 { margin: 1em 0 .25em; font-size: 1.16em; }
 p { margin: .35em 0; }
 a { color: #145540; }
 .phone { display: inline-block; font-weight: bold; font-size: 1.4em; }
+audio { display: block; width: min(100%, 25rem); }
 dl { margin: .5em 0; }
 dt { font-weight: bold; }
 dd { margin: 0 0 .4em; }
@@ -27,7 +28,7 @@ button { font: inherit; padding: .35em .8em; margin-top: .7em; }
   h2 { margin-top: .5em; }
   p, .line { margin: .25em 0; }
   main { max-width: none; padding: 0; }
-  button { display: none; }
+  button, .recording { display: none; }
   a { color: inherit; }
 }
 </style>
@@ -36,6 +37,7 @@ button { font: inherit; padding: .35em .8em; margin-top: .7em; }
 <h1>温江当餐助餐查询卡</h1>
 <p>成都市温江区圆缘养老关爱服务中心</p>
 <p>养老服务热线（点号码拨打）<br><a class="phone" href="tel:02861461886">028-61461886</a></p>
+<section class="recording" aria-labelledby="listen"><h2 id="listen">听服务热线和问餐方法</h2><p>普通话合成录音会把号码念两遍，可以边听边抄。</p><audio controls preload="none" aria-label="温江服务热线和问餐方法" src="wenjiang-meals.mp3"></audio><p><a href="downloads/wenjiang-meals-offline.bin" download="温江当餐助餐电话卡.html">保存这张卡，断网也能听</a><br><a href="wenjiang-meals.mp3" download="温江助餐咨询.mp3">保存录音给音箱播放</a></p></section>
 <h2>先说所在街道，再问这一餐</h2>
 <p>“我在温江区＿＿街道，想问＿＿月＿＿日的午餐。请问哪个点位可以接待？能帮我核实这一餐，或告诉我点位的公开电话吗？”</p>
 <dl>
